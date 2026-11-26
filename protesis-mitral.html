@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe de Ecocardiograma - Prótesis Biológica Mitral - Guías ASE</title>
+<style>
+  * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+  body { background: #e9ecef; margin: 0; padding: 15px; color: #111; font-size: 11px; }
+  .toolbar {
+    max-width: 850px; margin: 0 auto 12px auto; background: #1e293b; color: #fff;
+    padding: 10px 14px; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 8px;
+    align-items: center; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button {
+    border: none; padding: 6px 11px; border-radius: 4px; cursor: pointer;
+    font-weight: bold; font-size: 11px; transition: background 0.2s;
+  }
+  .btn-demo { background: #3b82f6; color: #fff; }
+  .btn-demo:hover { background: #2563eb; }
+  .btn-clear { background: #64748b; color: #fff; }
+  .btn-clear:hover { background: #475569; }
+  .btn-print { background: #10b981; color: #fff; }
+  .btn-print:hover { background: #059669; }
+  .btn-mic { background: #ef4444; color: #fff; display: flex; align-items: center; gap: 5px; }
+  .btn-mic.listening { background: #dc2626; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7); } 70% { box-shadow: 0 0 0 8px rgba(239,68,68,0); } 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); } }
+  .voice-status {
+    width: 100%; background: #0f172a; color: #38bdf8; padding: 6px 10px;
+    border-radius: 4px; font-size: 11px; margin-top: 4px; display: none;
+  }
+  .page {
+    max-width: 850px; min-height: 1080px; margin: 0 auto 20px auto; background: #fff;
+    padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative;
+  }
+  .header-patient {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 12px;
+    border: 1px solid #cbd5e1; background: #f8fafc; padding: 8px 10px;
+    margin-bottom: 10px; border-radius: 4px; font-size: 10.5px;
+  }
+  .header-patient div { display: flex; align-items: center; gap: 4px; }
+  .header-patient label { font-weight: bold; color: #334155; white-space: nowrap; }
+  .header-patient input, .header-patient select {
+    width: 100%; border: none; border-bottom: 1px dashed #94a3b8; background: transparent;
+    font-size: 10.5px; padding: 1px 3px; color: #000;
+  }
+  .anthro-bar {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px 10px;
+    margin-bottom: 12px; border-radius: 4px; font-weight: bold;
+  }
+  .anthro-bar label { color: #1e293b; }
+  input[type="number"] {
+    width: 52px; border: none; border-bottom: 1px dashed #64748b; background: #fff;
+    text-align: right; font-size: 11px; padding: 1px 3px; color: #000;
+  }
+  input[type="number"]:focus, .header-patient input:focus { outline: none; background: #fef9c3; border-bottom: 1px solid #2563eb; }
+  .flash-ok { background-color: #bbf7d0 !important; transition: background-color 0.8s; }
+  .calc { color: #0369a1; font-weight: bold; }
+  .abnormal { color: #dc2626 !important; font-weight: bold; }
+  h3.sec-title {
+    font-size: 11.5px; font-weight: bold; text-transform: uppercase; color: #0f172a;
+    border-bottom: 1.5px solid #0f172a; padding-bottom: 2px; margin: 10px 0 6px 0;
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 24px; }
+  table.m-table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  table.m-table td { padding: 2.2px 2px; font-size: 10.5px; vertical-align: middle; }
+  table.m-table td.lbl { color: #1e293b; width: 54%; }
+  table.m-table td.val { text-align: right; width: 46%; white-space: nowrap; }
+  .desc-block { margin-bottom: 9px; line-height: 1.42; font-size: 11.5px; text-align: justify; }
+  .desc-block strong { color: #0f172a; }
+  .editable-text {
+    border-bottom: 1px dashed #cbd5e1; padding: 1px 2px; outline: none;
+  }
+  .editable-text:focus { background: #fef9c3; }
+  ol.conclusions { margin: 6px 0 18px 18px; padding: 0; font-size: 11.5px; line-height: 1.45; }
+  ol.conclusions li { margin-bottom: 4px; }
+  .signature { margin-top: 38px; font-size: 11.5px; line-height: 1.35; }
+  .disclaimer-foot {
+    margin-top: 24px; padding-top: 6px; border-top: 1px solid #e2e8f0;
+    font-size: 9px; color: #64748b; text-align: center;
+  }
+  .btn-txt { background: #8b5cf6; color: #fff; }
+  .btn-txt:hover { background: #7c3aed; }
+  .btn-txt.listening { background: #6d28d9; animation: pulse 1.2s infinite; }
+  .btn-help { background: #475569; color: #fff; }
+  .btn-help:hover { background: #334155; }
+  .btn-regen { background: #f59e0b; color: #111; }
+  .btn-regen:hover { background: #d97706; }
+  .voice-status { white-space: pre-line; line-height: 1.45; }
+  .voice-log {
+    width: 100%; display: none; background: #0b1220; color: #e2e8f0; padding: 6px 10px;
+    border-radius: 4px; font-size: 11px; line-height: 1.5; max-height: 130px; overflow: auto;
+  }
+  .voice-log .warn { color: #fbbf24; }
+  .voice-log .wait { color: #94a3b8; }
+  .voice-log .heard { color: #94a3b8; font-style: italic; }
+  .voice-log .learn:hover { color: #fde68a; }
+  .voice-help {
+    width: 100%; display: none; background: #0f172a; color: #cbd5e1; padding: 8px 12px;
+    border-radius: 4px; font-size: 10.5px; line-height: 1.5;
+  }
+  .voice-help b { color: #fff; }
+  .voice-help .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 14px; margin-top: 8px; }
+  .dictation-target { outline: 2px solid #facc15 !important; background: #fef9c3; }
+  .editable-text[data-manual="1"] { border-bottom: 1px dashed #f59e0b; }
+  .letterhead { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; }
+  .logo-box { min-width: 96px; max-width: 200px; height: 66px; display: flex; align-items: center; justify-content: center; border: 1px dashed #94a3b8; border-radius: 4px; color: #64748b; font-size: 10px; text-align: center; cursor: pointer; background: #f8fafc; padding: 2px 8px; }
+  .logo-box.has-logo { border: none; background: transparent; padding: 0; }
+  .logo-box img { max-height: 66px; max-width: 200px; display: none; }
+  .logo-box.has-logo img { display: block; }
+  .logo-box.has-logo .logo-hint { display: none; }
+  .lh-name { font-size: 17px; font-weight: bold; letter-spacing: 0.6px; color: #0f172a; }
+  .lh-sub { font-size: 11px; color: #475569; }
+  .ref-foot { margin-top: 16px; font-size: 9px; color: #64748b; text-align: center; }
+  .ref-foot + .disclaimer-foot { margin-top: 4px; }
+  .m-table input[type="text"] { width: 100%; min-width: 70px; border: none; border-bottom: 1px dashed #64748b; background: #fff; text-align: right; font-size: 10.5px; padding: 1px 3px; color: #000; }
+  .m-table input[type="text"]:focus { outline: none; background: #fef9c3; border-bottom: 1px solid #2563eb; }
+  table.m-table.sel td.lbl { width: 52%; }
+  table.m-table.sel td.val { width: 48%; white-space: normal; }
+  .m-table select { max-width: 100%; font-size: 10px; border: 1px solid #94a3b8; border-radius: 3px; background: #fff; padding: 1px 2px; }
+  .m-table.sel select { width: 100%; text-align: right; text-align-last: right; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none !important; }
+    .print-hide { display: none !important; }
+    .logo-box:not(.has-logo) { display: none !important; }
+    .logo-box { border: none !important; background: transparent !important; padding: 0 !important; }
+    .editable-text { padding: 0 !important; }
+    .flash-ok { background-color: transparent !important; transition: none !important; }
+    .dictation-target { outline: none !important; background: transparent !important; }
+    .page { box-shadow: none; margin: 0; padding: 18px 24px; min-height: auto; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+    input, select, .editable-text { border: none !important; background: transparent !important; appearance: none; -webkit-appearance: none; }
+    input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-group">
+    <button class="btn-mic" id="btnMic" onmousedown="event.preventDefault()" onclick="startVoice('values')">🎙️ Dictar valores</button>
+    <button class="btn-txt" id="btnTxt" onmousedown="event.preventDefault()" onclick="startVoice('text')">📝 Dictar texto</button>
+    <button class="btn-help" onmousedown="event.preventDefault()" onclick="toggleHelp()">❓ Guía de voz</button>
+    <button class="btn-help" onmousedown="event.preventDefault()" onclick="document.getElementById('logoFile').click()" title="Cargar el logo de la clínica (se recuerda en este navegador)">🖼️ Logo</button>
+    <button class="btn-clear" onmousedown="event.preventDefault()" onclick="quitarLogo()">Quitar logo</button>
+    <input type="file" id="logoFile" accept="image/*" style="display:none" onchange="loadLogoFile(this.files[0]); this.value=''">
+  </div>
+  <div class="toolbar-group">
+    <button class="btn-demo" onclick="loadDemo()">Cargar datos de prueba</button>
+    <button class="btn-regen" onclick="regenerateText()" title="Vuelve a generar los textos automáticos y descarta las ediciones manuales de esos textos">↻ Regenerar textos</button>
+    <button class="btn-clear" onclick="clearAll()">Limpiar valores</button>
+    <button class="btn-print" onclick="imprimir()" title="Los campos sin llenar no aparecen en el PDF">Imprimir / Guardar PDF</button>
+  </div>
+  <div class="voice-status" id="voiceStatus"></div>
+  <div class="voice-log" id="voiceLog"></div>
+  <div class="voice-help" id="voiceHelp"></div>
+</div>
+
+<!-- PÁGINA 1: MEDICIONES -->
+<div class="page">
+  <div class="letterhead">
+    <div class="logo-box" id="logoBox" onclick="document.getElementById('logoFile').click()" title="Clic para cargar el logo de la clínica"><img id="logoImg" alt="Logo de la clínica"><span class="logo-hint">Clic para cargar<br>el logo de la clínica</span></div>
+    <div>
+      <div class="lh-name editable-text" contenteditable="true">CLÍNICA BUONAVITTA</div>
+      <div class="lh-sub editable-text" contenteditable="true">Medellín, Colombia</div>
+    </div>
+  </div>
+  <div style="text-align:center; font-weight:bold; font-size:13px; letter-spacing:0.5px; margin-bottom:2px;">ECOCARDIOGRAMA TRANSTORÁCICO</div>
+  <div style="text-align:center; font-weight:bold; font-size:11px; color:#334155; margin-bottom:8px;">Evaluación de prótesis biológica mitral</div>
+
+  <div class="header-patient">
+    <div style="grid-column: span 2;"><label>Nombre:</label><input type="text" id="p_nombre" placeholder="Apellidos, Nombres"></div>
+    <div><label>ID:</label><input type="text" id="p_id" placeholder="Documento"></div>
+    <div><label>Fecha:</label><input type="text" id="p_fecha" value="24/11/2026"></div>
+    <div><label>Edad:</label><input type="number" id="p_edad" style="width:38px" oninput="recalc()"> años</div>
+    <div><label>Sexo:</label>
+      <select id="p_sexo" onchange="recalc()">
+        <option value="F" selected>Femenino</option>
+        <option value="M">Masculino</option>
+      </select>
+    </div>
+    <div><label>TA:</label><input type="text" id="p_ta" placeholder="120/80"></div>
+    <div><label>Ventana:</label><input type="text" id="p_ventana" value="Aceptable"></div>
+  </div>
+
+  <div class="anthro-bar">
+    <div><label>Talla:</label> <input type="number" step="0.1" id="talla" oninput="recalc()"> cm</div>
+    <div><label>Peso:</label> <input type="number" step="0.1" id="peso" oninput="recalc()"> kg</div>
+    <div><label>ASC (Mosteller):</label> <span class="calc" id="asc">0.00</span> m²</div>
+    <div><label>FC:</label> <input type="number" step="1" id="fc" oninput="recalc()"> lpm</div>
+    
+  </div>
+
+  <h3 class="sec-title">MODO BIDIMENSIONAL + MM</h3>
+  <div class="grid-3">
+    <table class="m-table">
+      <tr><td class="lbl">SIVd</td><td class="val"><input type="number" step="0.01" id="sivd" oninput="recalc()"> cm</td></tr>
+      <tr><td class="lbl">DVId</td><td class="val"><input type="number" step="0.01" id="dvid" oninput="recalc()"> cm</td></tr>
+      <tr><td class="lbl">VfinD(Teich)</td><td class="val"><span class="calc" id="vfind">0</span> ml</td></tr>
+      <tr><td class="lbl">PPVId</td><td class="val"><input type="number" step="0.01" id="ppvid" oninput="recalc()"> cm</td></tr>
+      <tr><td class="lbl">Índice Masa VId</td><td class="val"><span class="calc" id="imvi">0.00</span> g/m²</td></tr>
+      <tr><td class="lbl">RWT</td><td class="val"><span class="calc" id="rwt">0.00</span></td></tr>
+      <tr><td class="lbl">DVIs</td><td class="val"><input type="number" step="0.01" id="dvis" oninput="recalc()"> cm</td></tr>
+      <tr><td class="lbl">%FA</td><td class="val"><span class="calc" id="fa">0</span> %</td></tr>
+      <tr><td class="lbl">PPVIs</td><td class="val"><input type="number" step="0.01" id="ppvis" oninput="recalc()"> cm</td></tr>
+      <tr><td class="lbl">DVId Index</td><td class="val"><span class="calc" id="dvid_idx">0.00</span> cm/m²</td></tr>
+    </table>
+
+    <table class="m-table">
+      <tr><td class="lbl">Diam Ao</td><td class="val"><input type="number" step="0.01" id="diam_ao" oninput="recalc()"> cm</td></tr>
+      <tr><td class="lbl">Ao asc</td><td class="val"><input type="number" step="0.01" id="ao_asc" oninput="recalc()"> cm</td></tr>
+      <tr><td class="lbl">Diam AI</td><td class="val"><input type="number" step="0.01" id="diam_ai" oninput="recalc()"> cm</td></tr>
+      <tr><td class="lbl">Diam TSVI</td><td class="val"><input type="number" step="0.01" id="diam_tsvi" oninput="recalc()"> cm</td></tr>
+      <tr><td class="lbl">Área TSVI</td><td class="val"><span class="calc" id="area_tsvi">0.0</span> cm²</td></tr>
+      <tr><td class="lbl">Diám. base VD</td><td class="val"><input type="number" step="0.01" id="vd_base" oninput="recalc()"> cm</td></tr>
+      <tr><td class="lbl">Diám. medio VD</td><td class="val"><input type="number" step="0.01" id="vd_medio" oninput="recalc()"> cm</td></tr>
+      <tr><td class="lbl">VCI</td><td class="val"><input type="number" step="0.1" id="vci" oninput="recalc()"> mm</td></tr>
+      <tr><td class="lbl">Ao ACS Index</td><td class="val"><span class="calc" id="ao_asc_idx">0.00</span> cm/m²</td></tr>
+      <tr><td class="lbl">Diam Ao index</td><td class="val"><span class="calc" id="diam_ao_idx">0.00</span> cm/m²</td></tr>
+      <tr><td class="lbl">TAPSE</td><td class="val"><input type="number" step="0.01" id="tapse" oninput="recalc()"> cm</td></tr>
+    </table>
+
+    <table class="m-table">
+      <tr><td class="lbl">Área de aurícula izquierda A4C</td><td class="val"><input type="number" step="0.1" id="aaid_4c" oninput="recalc()"> cm²</td></tr>
+      <tr><td class="lbl">Vol AI biplano index</td><td class="val"><input type="number" step="0.1" id="laedv_idx" oninput="recalc()"> ml/m²</td></tr>
+      <tr><td class="lbl">G pico SL Full (Prom)</td><td class="val"><input type="number" step="0.1" id="sl_prom" oninput="recalc()"> %</td></tr>
+      <tr><td class="lbl">LVEF 4Ch Q</td><td class="val"><input type="number" step="1" id="lvef_4c" oninput="recalc()"> %</td></tr>
+      <tr><td class="lbl">LVEF 2Ch Q</td><td class="val"><input type="number" step="1" id="lvef_2c" oninput="recalc()"> %</td></tr>
+      <tr><td class="lbl">LVEF BiP Q</td><td class="val"><span class="calc" id="lvef_bip">0</span> %</td></tr>
+    </table>
+  </div>
+
+  <div class="grid-2" style="margin-top:6px;">
+    <div>
+      <h3 class="sec-title">VÁLVULA TRICÚSPIDE</h3>
+      <table class="m-table">
+        <tr><td class="lbl">IT Vmáx</td><td class="val"><input type="number" step="0.01" id="it_vmax" oninput="recalc()"> m/s</td></tr>
+        <tr><td class="lbl">IT GPmáx</td><td class="val"><span class="calc" id="it_gpmax">0.00</span> mmHg</td></tr>
+        <tr><td class="lbl">TV S'</td><td class="val"><input type="number" step="0.01" id="tv_s" oninput="recalc()"> m/s</td></tr>
+        <tr><td class="lbl">PSAP estimada</td><td class="val"><span class="calc" id="psap">0</span> mmHg</td></tr>
+        <tr><td class="lbl">PAD est.</td><td class="val"><select id="pad" onchange="recalc()" style="font-weight:bold; border:1px solid #94a3b8; border-radius:3px; padding:1px 3px;"><option value="3" selected>3</option><option value="8">8</option><option value="15">15</option></select> mmHg</td></tr>
+      </table>
+
+      <h3 class="sec-title">VÁLVULA PULMONAR</h3>
+      <table class="m-table">
+        <tr><td class="lbl">T Acel VP</td><td class="val"><input type="number" step="1" id="tacel_vp" oninput="recalc()"> ms</td></tr>
+        <tr><td class="lbl">Pend. Acel. VP</td><td class="val"><span class="calc" id="pend_acel_vp">0.0</span> m/s²</td></tr>
+        <tr><td class="lbl">VP dp/dt</td><td class="val"><input type="number" step="0.1" id="vp_dpdt" oninput="recalc()"> mmHg/s</td></tr>
+        <tr><td class="lbl">Vmáx VP</td><td class="val"><input type="number" step="0.01" id="vmax_vp" oninput="recalc()"> m/s</td></tr>
+        <tr><td class="lbl">VP GPmáx</td><td class="val"><span class="calc" id="vp_gpmax">0.00</span> mmHg</td></tr>
+      </table>
+
+      
+    </div>
+
+    <div>
+      
+
+      <h3 class="sec-title">VÁLVULA AÓRTICA</h3>
+      <table class="m-table">
+        <tr><td class="lbl">TSVI Vmáx</td><td class="val"><input type="number" step="0.01" id="tsvi_vmax" oninput="recalc()"> m/s</td></tr>
+        <tr><td class="lbl">TSVI Vmedia</td><td class="val"><input type="number" step="0.01" id="tsvi_vmed" oninput="recalc()"> m/s</td></tr>
+        <tr><td class="lbl">TSVI GPmáx</td><td class="val"><span class="calc" id="tsvi_gpmax">0.00</span> mmHg</td></tr>
+        <tr><td class="lbl">TSVI GPmedia</td><td class="val"><span class="calc" id="tsvi_gpmed">0.00</span> mmHg</td></tr>
+        <tr><td class="lbl">TSVI Env.Ti</td><td class="val"><input type="number" step="1" id="tsvi_envti" oninput="recalc()"> ms</td></tr>
+        <tr><td class="lbl">TSVI VTI</td><td class="val"><input type="number" step="0.1" id="tsvi_vti" oninput="recalc()"> cm</td></tr>
+        
+        <tr><td class="lbl">VLVI Dopp</td><td class="val"><span class="calc" id="vlvi">0</span> ml</td></tr>
+        <tr><td class="lbl">ILVI Dopp</td><td class="val"><span class="calc" id="ilvi">0.00</span> ml/m²</td></tr>
+        <tr><td class="lbl">GCVI Dopp</td><td class="val"><span class="calc" id="gcvi">0.00</span> l/min</td></tr>
+        <tr><td class="lbl">ICVI Dopp</td><td class="val"><span class="calc" id="icvi">0.00</span> l/min/m²</td></tr>
+        <tr><td class="lbl">Vmáx VA</td><td class="val"><input type="number" step="0.01" id="va_vmax" oninput="recalc()"> m/s</td></tr>
+        <tr><td class="lbl">VA GPmáx</td><td class="val"><span class="calc" id="va_gpmax">0.00</span> mmHg</td></tr>
+        <tr><td class="lbl">AVA Vmáx</td><td class="val"><span class="calc" id="ava">0.0</span> cm²</td></tr>
+        <tr><td class="lbl">AVAI Vmáx</td><td class="val"><span class="calc" id="avai">0.00</span> cm²/m²</td></tr>
+        
+      </table>
+    </div>
+  </div>
+
+  <div class="pm-sec" style="break-inside: avoid; page-break-inside: avoid;">
+  <h3 class="sec-title">PRÓTESIS BIOLÓGICA MITRAL</h3>
+  <div class="grid-3">
+    <table class="m-table">
+      <tr><td class="lbl">Tipo / modelo</td><td class="val"><input type="text" id="pm_tipo" oninput="recalc()" placeholder="Modelo"></td></tr>
+      <tr><td class="lbl">Tamaño</td><td class="val"><input type="number" step="1" id="pm_tam" oninput="recalc()"> mm</td></tr>
+      <tr><td class="lbl">Fecha de implante</td><td class="val"><input type="text" id="pm_fecha" oninput="recalc()" placeholder="mm/aaaa"></td></tr>
+      <tr><td class="lbl">Vel. pico E transprotésica</td><td class="val"><input type="number" step="0.01" id="pm_vmax" oninput="recalc()"> m/s</td></tr>
+      <tr><td class="lbl">Gradiente pico</td><td class="val"><span class="calc" id="pm_gpico">0.0</span> mmHg</td></tr>
+      <tr><td class="lbl">Gradiente medio</td><td class="val"><input type="number" step="0.1" id="pm_gmed" oninput="recalc()"> mmHg</td></tr>
+      <tr><td class="lbl">PHT</td><td class="val"><input type="number" step="1" id="pm_pht" oninput="recalc()"> ms</td></tr>
+    </table>
+    <table class="m-table">
+      <tr><td class="lbl">VTI protésico</td><td class="val"><input type="number" step="0.1" id="pm_vti" oninput="recalc()"> cm</td></tr>
+      <tr><td class="lbl">DVI (VTI prót./VTI TSVI)</td><td class="val"><span class="calc" id="pm_dvi">0.00</span> </td></tr>
+      <tr><td class="lbl">EOA por continuidad</td><td class="val"><span class="calc" id="pm_eoa">0.00</span> cm²</td></tr>
+      <tr><td class="lbl">EOA indexada</td><td class="val"><span class="calc" id="pm_eoai">0.00</span> cm²/m²</td></tr>
+      <tr><td class="lbl">IMC</td><td class="val"><span class="calc" id="pm_imc">0.0</span> kg/m²</td></tr>
+    </table>
+    <table class="m-table">
+      <tr><td class="lbl">Vena contracta</td><td class="val"><input type="number" step="0.1" id="pm_vc" oninput="recalc()"> mm</td></tr>
+      <tr><td class="lbl">Área del jet (color)</td><td class="val"><input type="number" step="0.1" id="pm_jet" oninput="recalc()"> cm²</td></tr>
+      <tr><td class="lbl">EROA</td><td class="val"><input type="number" step="0.01" id="pm_eroa" oninput="recalc()"> cm²</td></tr>
+      <tr><td class="lbl">Volumen regurgitante</td><td class="val"><input type="number" step="1" id="pm_rvol" oninput="recalc()"> ml</td></tr>
+      <tr><td class="lbl">Fracción regurgitante</td><td class="val"><input type="number" step="1" id="pm_rf" oninput="recalc()"> %</td></tr>
+    </table>
+    <table class="m-table sel">
+      <tr><td class="lbl">Movilidad de velos</td><td class="val"><select id="pm_mov" onchange="recalc()"><option value=""></option><option value="Normal">Normal</option><option value="Reducida">Reducida</option><option value="Restringida (inmóvil)">Restringida (inmóvil)</option><option value="Prolapso">Prolapso</option></select></td></tr>
+      <tr><td class="lbl">Engrosamiento de velos</td><td class="val"><select id="pm_grosor" onchange="recalc()"><option value=""></option><option value="Ausente">Ausente</option><option value="Leve">Leve</option><option value="Moderado">Moderado</option><option value="Severo">Severo</option></select></td></tr>
+      <tr><td class="lbl">Calcificación de velos</td><td class="val"><select id="pm_calc" onchange="recalc()"><option value=""></option><option value="Ausente">Ausente</option><option value="Leve">Leve</option><option value="Moderada">Moderada</option><option value="Severa">Severa</option></select></td></tr>
+      <tr><td class="lbl">Anillo de sutura</td><td class="val"><select id="pm_anillo" onchange="recalc()"><option value=""></option><option value="Estable">Estable</option><option value="Balanceo (rocking)">Balanceo (rocking)</option></select></td></tr>
+      <tr><td class="lbl">Trombo / pannus / veg.</td><td class="val"><select id="pm_masa" onchange="recalc()"><option value=""></option><option value="No visualizado">No visualizado</option><option value="Sospecha de trombo">Sospecha de trombo</option><option value="Sospecha de pannus">Sospecha de pannus</option><option value="Sospecha de vegetación">Sospecha de vegetación</option></select></td></tr>
+    </table>
+    <table class="m-table sel">
+      <tr><td class="lbl">Flujo venas pulmonares</td><td class="val"><select id="pm_vp" onchange="recalc()"><option value=""></option><option value="Dominancia sistólica">Dominancia sistólica</option><option value="Aplanamiento sistólico">Aplanamiento sistólico</option><option value="Inversión sistólica">Inversión sistólica</option></select></td></tr>
+      <tr><td class="lbl">Contorno del jet CW</td><td class="val"><select id="pm_cw" onchange="recalc()"><option value=""></option><option value="Parabólico">Parabólico</option><option value="Pico precoz / triangular">Pico precoz / triangular</option></select></td></tr>
+      <tr><td class="lbl">Convergencia de flujo</td><td class="val"><select id="pm_pisa" onchange="recalc()"><option value=""></option><option value="Ausente o mínima">Ausente o mínima</option><option value="Intermedia">Intermedia</option><option value="Grande">Grande</option></select></td></tr>
+    </table>
+    <table class="m-table sel">
+      <tr><td class="lbl">Fuga paraprotésica</td><td class="val"><select id="pm_pvl" onchange="recalc()"><option value=""></option><option value="Ausente">Ausente</option><option value="Leve">Leve</option><option value="Moderada">Moderada</option><option value="Severa">Severa</option></select></td></tr>
+      <tr><td class="lbl">Ubicación de la fuga</td><td class="val"><input type="text" id="pm_pvl_loc" oninput="recalc()" placeholder="Ubicación"></td></tr>
+    </table>
+  </div>
+  </div>
+</div>
+
+<!-- PÁGINA 2: DESCRIPCIÓN Y CONCLUSIONES AUTOMÁTICAS -->
+<div class="page">
+  <h3 class="sec-title" style="margin-top:0;">DESCRIPCIÓN DE LOS HALLAZGOS</h3>
+
+  <div class="desc-block">
+    <strong>VENTRÍCULO IZQUIERDO:</strong> <span class="editable-text" contenteditable="true" id="txt_vi_tam">Cavidad de tamaño normal</span><span class="opt" data-src="dvid"> (DVId: <span id="d_dvid">0.0</span> cm<span class="opt" data-src="talla,peso">, indexado: <span id="d_dvid_idx">0.0</span> cm/m²</span>)</span>, <span class="editable-text" contenteditable="true" id="txt_vi_geom">con grosor normal de sus paredes (geometría normal)</span><span class="opt" data-src="dvid,ppvid"> (<span class="opt" data-src="sivd,dvid,ppvid,talla,peso">Índice de masa: <span id="d_imvi">0</span> g/m².</span> Espesor relativo: <span id="d_rwt">0.00</span>)</span>. <span class="editable-text" contenteditable="true">Contractilidad miocárdica global y segmentaria normal.</span> <span class="editable-text" contenteditable="true" id="txt_vi_sist">La función sistólica está conservada.</span> <span class="opt" data-any="lvef_4c,lvef_2c">Fracción de eyección calculada en <span id="d_fevi">0</span>% por Simpson biplano.</span> <span class="opt" data-src="sl_prom">Strain longitudinal global: <span id="d_sl">0</span>% (<span id="d_sl_cat">normal</span>).</span> <span class="editable-text" contenteditable="true" id="txt_vi_diast">Función diastólica normal.</span> <span class="editable-text" contenteditable="true">Tabique interventricular sin evidencia de defectos.</span>
+  </div>
+
+  <div class="desc-block">
+    <strong>VENTRÍCULO DERECHO:</strong> <span class="editable-text" contenteditable="true" id="txt_vd_tam">Cavidad de tamaño normal</span><span class="opt" data-src="vd_base"> (Diámetro basal: <span id="d_vdbase">0.0</span> cm)</span>. <span class="editable-text" contenteditable="true" id="txt_vd_sist">Adecuada contractilidad de la pared libre, función sistólica conservada.</span> <span class="opt" data-src="tapse">TAPSE: <span id="d_tapse">0</span> mm.</span> <span class="opt" data-src="tv_s">Velocidad sistólica del anillo tricuspídeo por Doppler tisular: <span id="d_tvs">0</span> cm/s.</span>
+  </div>
+
+  <div class="desc-block">
+    <strong>AURÍCULAS Y TABIQUE INTERAURICULAR:</strong> <span class="editable-text" contenteditable="true" id="txt_ai">Aurícula izquierda de tamaño normal</span><span class="opt" data-src="aaid_4c">, área <span id="d_ai_area">0</span> cm²</span><span class="opt" data-src="laedv_idx">, volumen indexado <span id="d_ai_vol">0</span> mL/m²</span>; <span class="editable-text" contenteditable="true">derecha de tamaño normal</span>. <span class="editable-text" contenteditable="true">Tabique interauricular sin evidencia de defectos.</span>
+  </div>
+
+  <div class="desc-block">
+    <strong>VÁLVULA MITRAL:</strong> <span class="editable-text" contenteditable="true" id="txt_vm">Prótesis biológica en posición mitral.</span>
+  </div>
+
+  <div class="desc-block">
+    <strong>VÁLVULA AÓRTICA:</strong> <span class="editable-text" contenteditable="true" id="txt_va">Trivalva, con morfología normal y flujos Doppler normales.</span>
+  </div>
+
+  <div class="desc-block">
+    <strong>VÁLVULA TRICÚSPIDE:</strong> <span class="editable-text" contenteditable="true">Estructuralmente normal, con insuficiencia trivial (variante normal).</span> <span class="opt" data-src="it_vmax">Velocidad de regurgitación tricuspídea: <span id="d_it_vmax">0.00</span> m/s. Presión sistólica de la arteria pulmonar estimada en: <span id="d_psap">0</span> mmHg (<span id="d_htp_cat">Probabilidad baja de hipertensión pulmonar</span>).</span>
+  </div>
+
+  <div class="desc-block">
+    <strong>VÁLVULA PULMONAR:</strong> <span class="editable-text" contenteditable="true">Estructural y funcionalmente normal sin insuficiencia.</span>
+  </div>
+
+  <div class="desc-block">
+    <strong>GRANDES VASOS:</strong> <span class="editable-text" contenteditable="true" id="txt_aorta">Grandes vasos aórticos de tamaño normal.</span> <span class="editable-text opt" data-src="vci" contenteditable="true" id="txt_vci">Vena cava inferior de tamaño normal (0 mm) con colapso inspiratorio preservado.</span>
+  </div>
+
+  <div class="desc-block">
+    <strong>PERICARDIO:</strong> <span class="editable-text" contenteditable="true">De apariencia normal, sin evidencia de derrame pericárdico.</span>
+  </div>
+
+  <div class="desc-block">
+    <span class="editable-text" contenteditable="true">No se observaron masas ni trombos intracavitarios.</span>
+  </div>
+
+  <h3 class="sec-title" style="margin-top:14px;">CONCLUSIONES:</h3>
+  <ol class="conclusions" contenteditable="true" id="lista_conclusiones">
+    <li>Ventrículo izquierdo de dimensiones normales y geometría normal con función sistólica preservada. FEVI: <span id="c_fevi">0</span>% (Simpson biplano). Strain longitudinal global: <span id="c_sl">0</span>% (normal).</li>
+    <li>Ventrículo derecho de dimensiones normales con función sistólica preservada.</li>
+    <li>Función diastólica normal.</li>
+    <li>Válvulas con morfología y flujos normales.</li>
+    <li>Probabilidad baja de hipertensión pulmonar.</li>
+  </ol>
+
+  <div class="signature">
+    <strong>Dr. Edwin Arévalo</strong><br>
+    Cardiólogo - Ecocardiografista<br>
+    RM. 171549502
+  </div>
+
+  <div class="ref-foot">Prótesis valvular: parámetros y puntos de corte según las Guías ASE 2024 para la evaluación de la función de prótesis valvulares (Zoghbi WA et al., J Am Soc Echocardiogr 2024;37(1)): Tablas 7, 11 y 13.</div>
+  <div class="disclaimer-foot">
+    Este documento es solo para fines informativos y de apoyo al registro clínico. Para asesoramiento o diagnóstico médico definitivo, consulte a un profesional de la salud.
+  </div>
+</div>
+
+<script>
+const v = id => { const e = document.getElementById(id); return e ? (parseFloat(e.value) || 0) : 0; };
+const frozenNow = new Set();
+const setTxt = (id, val, isAbn = false) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (el.dataset && el.dataset.manual === '1') {
+    if (el.textContent !== el.dataset.auto) { frozenNow.add(id); return; }
+    delete el.dataset.manual;
+  }
+  el.textContent = val;
+  if (el.dataset) el.dataset.auto = val;
+  if (isAbn) el.classList.add('abnormal'); else el.classList.remove('abnormal');
+};
+
+function recalc() {
+  frozenNow.clear();
+  const sexo = document.getElementById('p_sexo').value;
+  const talla = v('talla'), peso = v('peso'), pad = v('pad');
+  const asc = (talla > 0 && peso > 0) ? Math.sqrt((talla * peso) / 3600) : 0;
+  setTxt('asc', asc.toFixed(2));
+
+  // VI
+  const sivd = v('sivd'), dvid = v('dvid'), ppvid = v('ppvid'), dvis = v('dvis');
+  const vfind = dvid > 0 ? (7 / (2.4 + dvid)) * Math.pow(dvid, 3) : 0;
+  setTxt('vfind', Math.round(vfind));
+
+  const masa_vi = (sivd > 0 && dvid > 0 && ppvid > 0) ? 0.8 * (1.04 * (Math.pow(sivd + dvid + ppvid, 3) - Math.pow(dvid, 3))) + 0.6 : 0;
+  const imvi = asc > 0 ? masa_vi / asc : 0;
+  const lim_imvi = sexo === 'M' ? 115 : 95;
+  setTxt('imvi', imvi.toFixed(2), imvi > lim_imvi);
+
+  const rwt = dvid > 0 ? (2 * ppvid) / dvid : 0;
+  setTxt('rwt', rwt.toFixed(2), rwt > 0.42);
+
+  const fa = dvid > 0 ? ((dvid - dvis) / dvid) * 100 : 0;
+  setTxt('fa', Math.round(fa), fa > 0 && fa < 25);
+
+  const dvid_idx = asc > 0 ? dvid / asc : 0;
+  const lim_dvid_idx = sexo === 'M' ? 3.0 : 3.1;
+  setTxt('dvid_idx', dvid_idx.toFixed(2), dvid_idx > lim_dvid_idx);
+
+  // Aorta, AI, VD
+  const diam_ao = v('diam_ao'), ao_asc = v('ao_asc'), diam_tsvi = v('diam_tsvi');
+  const area_tsvi = diam_tsvi > 0 ? Math.PI * Math.pow(diam_tsvi / 2, 2) : 0;
+  setTxt('area_tsvi', area_tsvi.toFixed(1));
+  setTxt('ao_asc_idx', (asc > 0 ? ao_asc / asc : 0).toFixed(2));
+  setTxt('diam_ao_idx', (asc > 0 ? diam_ao / asc : 0).toFixed(2));
+
+  const aaid_4c = v('aaid_4c');
+  const laedv_idx = v('laedv_idx');
+  document.getElementById('laedv_idx').classList.toggle('abnormal', laedv_idx > 34);
+
+  // Strain & FEVI
+  const sl_prom = v('sl_prom');
+  document.getElementById('sl_prom').classList.toggle('abnormal', sl_prom !== 0 && sl_prom > -18);
+
+  const lvef_4c = v('lvef_4c'), lvef_2c = v('lvef_2c');
+  const lvef_bip = (lvef_4c > 0 && lvef_2c > 0) ? Math.round((lvef_4c + lvef_2c) / 2) : Math.round(lvef_4c || lvef_2c);
+  const lim_fevi = sexo === 'M' ? 52 : 54;
+  setTxt('lvef_bip', lvef_bip, lvef_bip > 0 && lvef_bip < lim_fevi);
+
+  // Tricúspide
+  const it_vmax = v('it_vmax');
+  const it_gpmax = 4 * Math.pow(it_vmax, 2);
+  setTxt('it_gpmax', it_gpmax.toFixed(2));
+  const psap = it_vmax > 0 ? Math.round(it_gpmax + pad) : 0;
+  setTxt('psap', psap, psap > 35);
+
+  // Mitral
+  const vel_e = v('vel_e'), tdesacel = v('tdesacel'), vel_a = v('vel_a');
+  const pend_desacel = tdesacel > 0 ? vel_e / (tdesacel / 1000) : 0;
+  setTxt('pend_desacel', pend_desacel.toFixed(1));
+  const ea_ratio = vel_a > 0 ? vel_e / vel_a : 0;
+  setTxt('ea_ratio', ea_ratio.toFixed(2));
+
+  const e_tabiq = v('e_tabiq'), e_lat = v('e_lat');
+  const ee_tabiq = e_tabiq > 0 ? vel_e / e_tabiq : 0;
+  const ee_lat = e_lat > 0 ? vel_e / e_lat : 0;
+  const e_prom = (e_tabiq > 0 && e_lat > 0) ? (e_tabiq + e_lat) / 2 : (e_tabiq || e_lat);
+  const ee_prom = e_prom > 0 ? vel_e / e_prom : 0;
+  setTxt('ee_tabiq', ee_tabiq.toFixed(2));
+  setTxt('ee_lat', ee_lat.toFixed(2));
+  setTxt('e_prom', e_prom.toFixed(2));
+  setTxt('ee_prom', ee_prom.toFixed(2), ee_prom > 14);
+
+  // Pulmonar
+  const tacel_vp = v('tacel_vp'), vmax_vp = v('vmax_vp');
+  setTxt('pend_acel_vp', (tacel_vp > 0 ? vmax_vp / (tacel_vp / 1000) : 0).toFixed(1));
+  setTxt('vp_gpmax', (4 * Math.pow(vmax_vp, 2)).toFixed(2));
+
+  // Aórtica
+  const tsvi_vmax = v('tsvi_vmax'), tsvi_vmed = v('tsvi_vmed'), tsvi_vti = v('tsvi_vti'), fc = v('fc'), va_vmax = v('va_vmax');
+  setTxt('tsvi_gpmax', (4 * Math.pow(tsvi_vmax, 2)).toFixed(2));
+  setTxt('tsvi_gpmed', (4 * Math.pow(tsvi_vmed, 2)).toFixed(2));
+  const vlvi = area_tsvi * tsvi_vti;
+  setTxt('vlvi', Math.round(vlvi));
+  setTxt('ilvi', (asc > 0 ? vlvi / asc : 0).toFixed(2));
+  const gcvi = (vlvi * fc) / 1000;
+  setTxt('gcvi', gcvi.toFixed(2));
+  setTxt('icvi', (asc > 0 ? gcvi / asc : 0).toFixed(2));
+  setTxt('va_gpmax', (4 * Math.pow(va_vmax, 2)).toFixed(2));
+  const ava = va_vmax > 0 ? (area_tsvi * tsvi_vmax) / va_vmax : 0;
+  setTxt('ava', ava.toFixed(1), ava > 0 && ava < 1.5);
+  setTxt('avai', (asc > 0 ? ava / asc : 0).toFixed(2));
+
+  // =========================================================================
+  // CLASIFICACIÓN AUTOMÁTICA SEGÚN GUÍAS ASE / EACVI EN HOJA 2
+  // =========================================================================
+  const vd_base = v('vd_base'), tapse = v('tapse'), tv_s = v('tv_s'), vci = v('vci');
+
+  // 1. Tamaño VI
+  const lim_dvid_abs = sexo === 'M' ? 5.8 : 5.2;
+  let vi_tam_txt = "Cavidad de tamaño normal";
+  let vi_tam_conc = "de dimensiones normales";
+  if ((dvid > lim_dvid_abs) || (dvid_idx > lim_dvid_idx && asc > 0)) {
+    vi_tam_txt = "Cavidad dilatada";
+    vi_tam_conc = "dilatado";
+  }
+  setTxt('txt_vi_tam', vi_tam_txt);
+
+  // 2. Geometría VI (ASE/EACVI: IMVI > 95 M / 115 H; RWT > 0.42)
+  let vi_geom_txt = "con grosor normal de sus paredes (geometría normal)";
+  let vi_geom_conc = "geometría normal";
+  if (imvi > 0 && rwt > 0) {
+    const hvi = imvi > lim_imvi;
+    const rwt_alto = rwt > 0.42;
+    if (!hvi && rwt_alto) {
+      vi_geom_txt = "con remodelamiento concéntrico de sus paredes";
+      vi_geom_conc = "remodelamiento concéntrico";
+    } else if (hvi && rwt_alto) {
+      vi_geom_txt = "con hipertrofia ventricular izquierda concéntrica";
+      vi_geom_conc = "hipertrofia concéntrica";
+    } else if (hvi && !rwt_alto) {
+      vi_geom_txt = "con hipertrofia ventricular izquierda excéntrica";
+      vi_geom_conc = "hipertrofia excéntrica";
+    }
+  }
+  setTxt('txt_vi_geom', vi_geom_txt);
+
+  // 3. Función sistólica VI
+  let vi_sist_txt = "La función sistólica está conservada.";
+  let vi_sist_conc = "función sistólica preservada";
+  if (lvef_bip > 0) {
+    if (lvef_bip < 30) {
+      vi_sist_txt = "Disfunción sistólica severa del ventrículo izquierdo.";
+      vi_sist_conc = "disfunción sistólica severa";
+    } else if (lvef_bip <= 40) {
+      vi_sist_txt = "Disfunción sistólica moderada del ventrículo izquierdo.";
+      vi_sist_conc = "disfunción sistólica moderada";
+    } else if (lvef_bip < lim_fevi) {
+      vi_sist_txt = "Disfunción sistólica leve del ventrículo izquierdo.";
+      vi_sist_conc = "disfunción sistólica leve";
+    }
+  }
+  setTxt('txt_vi_sist', vi_sist_txt);
+
+  const sl_cat = (sl_prom !== 0 && sl_prom > -18) ? "reducido" : "normal";
+  setTxt('d_sl_cat', sl_cat);
+
+  // Con prótesis mitral no se aplica el algoritmo de función diastólica ASE/EACVI 2016
+  let diast_txt = "Función diastólica del ventrículo izquierdo no valorable por la presencia de prótesis mitral.";
+  let diast_conc = "";
+  setTxt('txt_vi_diast', diast_txt);
+
+  // 5. Ventrículo derecho
+  const vd_dil = vd_base > 4.1;
+  const vd_disf = (tapse > 0 && tapse < 1.7) || (tv_s > 0 && tv_s < 0.095);
+  setTxt('txt_vd_tam', vd_dil ? "Cavidad dilatada" : "Cavidad de tamaño normal");
+  setTxt('txt_vd_sist', vd_disf ? "Disfunción sistólica del ventrículo derecho." : "Adecuada contractilidad de la pared libre, función sistólica conservada.");
+
+  // 6. Aurícula izquierda (ASE/EACVI: >34 normal, 35-41 leve, 42-48 moderada, >48 severa)
+  let ai_txt = "Aurícula izquierda de tamaño normal";
+  let ai_conc = "";
+  if (laedv_idx > 48) {
+    ai_txt = "Aurícula izquierda con dilatación severa";
+    ai_conc = "Dilatación severa de aurícula izquierda.";
+  } else if (laedv_idx >= 42) {
+    ai_txt = "Aurícula izquierda con dilatación moderada";
+    ai_conc = "Dilatación moderada de aurícula izquierda.";
+  } else if (laedv_idx > 34) {
+    ai_txt = "Aurícula izquierda con dilatación leve";
+    ai_conc = "Dilatación leve de aurícula izquierda.";
+  }
+  setTxt('txt_ai', ai_txt);
+
+  // 7. HTP (ESC/ERS: <= 2.8 baja, 2.9-3.4 intermedia, > 3.4 alta)
+  let htp_cat = "Probabilidad baja de hipertensión pulmonar";
+  if (it_vmax > 3.4) htp_cat = "Probabilidad alta de hipertensión pulmonar";
+  else if (it_vmax >= 2.9) htp_cat = "Probabilidad intermedia de hipertensión pulmonar";
+  setTxt('d_htp_cat', htp_cat);
+
+  // 8. VCI
+  setTxt('txt_vci', vci > 21 ? `Vena cava inferior dilatada (${vci} mm) con colapso inspiratorio disminuido.` : `Vena cava inferior de tamaño normal${vci > 0 ? ` (${vci} mm)` : ''} con colapso inspiratorio preservado.`);
+
+  // =========================================================================
+  // PRÓTESIS BIOLÓGICA MITRAL — ASE 2024 (Zoghbi et al.)
+  // Tabla 11: estenosis · Tabla 7: desajuste prótesis-paciente · Tabla 13: regurgitación
+  // =========================================================================
+  const selv = id => { const e = document.getElementById(id); return e ? e.value : ''; };
+  const txtv = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+  const flag = (id, bad) => { const e = document.getElementById(id); if (e) e.classList.toggle('abnormal', !!bad); };
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  const pm_vmax = v('pm_vmax'), pm_gmed = v('pm_gmed'), pm_pht = v('pm_pht'), pm_vti = v('pm_vti'), pm_tam = v('pm_tam');
+  const pm_gpico = 4 * pm_vmax * pm_vmax;
+  const pm_dvi = (pm_vti > 0 && tsvi_vti > 0) ? pm_vti / tsvi_vti : 0;          // VTI protésico / VTI TSVI
+  const pm_eoa = (pm_vti > 0 && vlvi > 0) ? vlvi / pm_vti : 0;                    // EOA por continuidad = volumen sistólico TSVI / VTI protésico
+  const pm_eoai = (pm_eoa > 0 && asc > 0) ? pm_eoa / asc : 0;
+  const pm_imc = (talla > 0 && peso > 0) ? peso / Math.pow(talla / 100, 2) : 0;
+  setTxt('pm_gpico', pm_gpico.toFixed(1));
+  setTxt('pm_dvi', pm_dvi.toFixed(2), pm_dvi >= 2.2);
+  setTxt('pm_eoa', pm_eoa.toFixed(2), pm_eoa > 0 && pm_eoa < 2.0);
+  setTxt('pm_eoai', pm_eoai.toFixed(2));
+  setTxt('pm_imc', pm_imc.toFixed(1));
+  flag('pm_vmax', pm_vmax >= 1.9); flag('pm_gmed', pm_gmed > 5); flag('pm_pht', pm_pht >= 130);
+
+  // ---- Estenosis (Tabla 11): 0 normal · 1 posible · 2 sugiere estenosis significativa ----
+  const est = [];
+  if (pm_vmax > 0) est.push(pm_vmax < 1.9 ? 0 : (pm_vmax < 2.5 ? 1 : 2));
+  if (pm_gmed > 0) est.push(pm_gmed <= 5 ? 0 : (pm_gmed <= 10 ? 1 : 2));
+  if (pm_dvi > 0) est.push(pm_dvi < 2.2 ? 0 : (pm_dvi <= 2.5 ? 1 : 2));
+  if (pm_eoa > 0) est.push(pm_eoa >= 2.0 ? 0 : (pm_eoa >= 1.0 ? 1 : 2));
+  if (pm_pht > 0) est.push(pm_pht < 130 ? 0 : (pm_pht <= 200 ? 1 : 2));
+  const nSig = est.filter(e => e === 2).length, nPos = est.filter(e => e === 1).length;
+  let estCat = null;
+  if (est.length) estCat = nSig >= 2 ? 2 : ((nSig === 1 || nPos >= 1) ? 1 : 0);
+  const estTxt = estCat === 2 ? 'Parámetros Doppler que sugieren estenosis significativa de la bioprótesis'
+    : estCat === 1 ? 'Parámetros Doppler en rango de posible estenosis de la bioprótesis; considerar flujo aumentado, frecuencia cardiaca elevada, desajuste prótesis-paciente o regurgitación significativa'
+    : estCat === 0 ? 'Parámetros Doppler dentro de límites normales para la bioprótesis, sin evidencia de estenosis' : '';
+
+  const dopp = [];
+  if (pm_vmax > 0) dopp.push('velocidad pico E ' + pm_vmax.toFixed(2) + ' m/s');
+  if (pm_vmax > 0) dopp.push('gradiente pico ' + Math.round(pm_gpico) + ' mmHg');
+  if (pm_gmed > 0) dopp.push('gradiente medio ' + pm_gmed.toFixed(1) + ' mmHg' + (fc > 0 ? ' (FC ' + Math.round(fc) + ' lpm)' : ''));
+  if (pm_pht > 0) dopp.push('PHT ' + Math.round(pm_pht) + ' ms');
+  if (pm_dvi > 0) dopp.push('DVI (VTI protésico/VTI TSVI) ' + pm_dvi.toFixed(2));
+  if (pm_eoa > 0) dopp.push('EOA por continuidad ' + pm_eoa.toFixed(2) + ' cm²' + (pm_eoai > 0 ? ' (indexada ' + pm_eoai.toFixed(2) + ' cm²/m²)' : ''));
+
+  // ---- Estructura de la prótesis ----
+  const mov = selv('pm_mov'), gro = selv('pm_grosor'), cal = selv('pm_calc'), ani = selv('pm_anillo'), masa = selv('pm_masa');
+  const estr = [];
+  if (mov) estr.push('Movilidad de los velos: ' + mov.toLowerCase() + '.');
+  if (gro) estr.push('Engrosamiento de los velos: ' + gro.toLowerCase() + '.');
+  if (cal) estr.push('Calcificación de los velos: ' + cal.toLowerCase() + '.');
+  if (ani) estr.push('Anillo de sutura y soportes: ' + ani.toLowerCase() + '.');
+  if (masa) estr.push(masa === 'No visualizado' ? 'Sin trombo, pannus ni vegetaciones visibles.' : masa + '.');
+  const estrAbn = (mov && mov !== 'Normal') || (gro && gro !== 'Ausente') || (cal && cal !== 'Ausente') || ani === 'Balanceo (rocking)' || masa.indexOf('Sospecha') === 0;
+
+  // ---- Desajuste prótesis-paciente (Tabla 7, EOA indexada): IMC <30 >1,2 / 1,2-0,91 / ≤0,90 · IMC ≥30 >1,0 / 1,0-0,76 / ≤0,75 ----
+  let ppmCat = null, ppmTxt = '';
+  if (pm_eoai > 0) {
+    const lim = pm_imc >= 30 ? [1.0, 0.75] : [1.2, 0.90];
+    const e2 = Math.round(pm_eoai * 100) / 100;
+    ppmCat = e2 > lim[0] ? 0 : (e2 <= lim[1] ? 2 : 1);
+    ppmTxt = (ppmCat === 0 ? 'Sin desajuste prótesis-paciente' : (ppmCat === 1 ? 'Desajuste prótesis-paciente moderado' : 'Desajuste prótesis-paciente severo'))
+      + ' (EOA indexada ' + pm_eoai.toFixed(2) + ' cm²/m²' + (pm_imc >= 30 ? ', IMC ≥30' : '') + ')';
+    if (ppmCat > 0 && estrAbn) ppmTxt += '; interpretar con cautela por alteración estructural de la prótesis';
+  }
+
+  // ---- Regurgitación protésica (Tabla 13): 1 leve · 2 moderada · 3 severa; se integra con los parámetros disponibles ----
+  const pm_vc = v('pm_vc'), pm_jet = v('pm_jet'), pm_eroa = v('pm_eroa'), pm_rvol = v('pm_rvol'), pm_rf = v('pm_rf');
+  const g3 = (x, a, b) => x < a ? 1 : (x < b ? 2 : 3);
+  const rg = [];
+  if (pm_vc > 0) rg.push(['vena contracta ' + pm_vc + ' mm', g3(pm_vc, 3, 7)]);
+  if (pm_jet > 0) rg.push(['área del jet ' + pm_jet + ' cm²', pm_jet < 4 ? 1 : (pm_jet <= 8 ? 2 : 3)]);
+  if (pm_eroa > 0) rg.push(['EROA ' + pm_eroa + ' cm²', g3(pm_eroa, 0.20, 0.40)]);
+  if (pm_rvol > 0) rg.push(['volumen regurgitante ' + pm_rvol + ' mL', g3(pm_rvol, 30, 60)]);
+  if (pm_rf > 0) rg.push(['fracción regurgitante ' + pm_rf + '%', g3(pm_rf, 30, 50)]);
+  const vpv = selv('pm_vp'), cw = selv('pm_cw'), pisa = selv('pm_pisa');
+  if (vpv) rg.push(['venas pulmonares con ' + vpv.toLowerCase(), vpv.indexOf('Inversión') === 0 ? 3 : (vpv.indexOf('Aplanamiento') === 0 ? 2 : 1)]);
+  if (cw === 'Pico precoz / triangular') rg.push(['jet CW de pico precoz/triangular', 3]);
+  if (pisa) rg.push(['convergencia de flujo ' + pisa.toLowerCase(), pisa === 'Grande' ? 3 : (pisa === 'Intermedia' ? 2 : 1)]);
+  let rgCat = null, rgTxt = '';
+  if (rg.length) {
+    const gs = rg.map(r => r[1]);
+    rgCat = Math.max(1, Math.round(gs.reduce((a, b) => a + b, 0) / gs.length));
+    const disc = (Math.max.apply(null, gs) - Math.min.apply(null, gs)) >= 2;
+    rgTxt = 'Regurgitación protésica ' + ['', 'leve', 'moderada', 'severa'][rgCat] + ' (' + rg.map(r => r[0]).join(', ') + ')';
+    const add = [];
+    if (rg.length === 1) add.push('un solo parámetro disponible');
+    if (disc) add.push('parámetros discordantes');
+    if (rgCat >= 2 || disc || rg.length === 1) add.push('se sugiere ETE para confirmar y cuantificar');
+    if (add.length) rgTxt += '; ' + add.join('; ');
+  }
+
+  // ---- Fuga paraprotésica ----
+  const pvl = selv('pm_pvl'), pvlLoc = txtv('pm_pvl_loc');
+  let pvlTxt = '', pvlConc = '';
+  if (pvl === 'Ausente') pvlTxt = 'Sin fuga paraprotésica.';
+  else if (pvl) { pvlTxt = 'Fuga paraprotésica ' + pvl.toLowerCase() + (pvlLoc ? ' (' + pvlLoc + ')' : '') + '.'; pvlConc = 'fuga paraprotésica ' + pvl.toLowerCase(); }
+
+  // ---- Texto de la descripción de la válvula mitral ----
+  const pm_tipo = txtv('pm_tipo'), pm_fecha = txtv('pm_fecha');
+  const det = [];
+  if (pm_tipo) det.push(pm_tipo);
+  if (pm_tam > 0) det.push('tamaño ' + pm_tam + ' mm');
+  if (pm_fecha) det.push('implantada ' + pm_fecha);
+  const partes = ['Prótesis biológica en posición mitral' + (det.length ? ' (' + det.join(', ') + ')' : '') + '.'];
+  estr.forEach(s => partes.push(s));
+  if (dopp.length) partes.push('Doppler transprotésico: ' + dopp.join(', ') + '.');
+  if (estTxt) partes.push(estTxt + (fc > 100 && estCat > 0 ? ' (FC elevada: los gradientes pueden estar sobreestimados)' : '') + '.');
+  if (ppmTxt) partes.push(ppmTxt + '.');
+  if (rgTxt) partes.push(rgTxt + '.');
+  if (pvlTxt) partes.push(pvlTxt);
+  setTxt('txt_vm', partes.join(' '));
+
+  // ---- Conclusión ----
+  const cc = [];
+  if (estCat === 0) cc.push('función hemodinámica normal');
+  else if (estCat === 1) cc.push('posible estenosis');
+  else if (estCat === 2) cc.push('parámetros sugestivos de estenosis significativa');
+  if (estrAbn) cc.push('signos estructurales de disfunción protésica');
+  let pm_conclusion = 'Prótesis biológica en posición mitral' + (cc.length ? ' con ' + cc.join(' y ') : '');
+  const extra = [];
+  if (rgCat) extra.push('regurgitación protésica ' + ['', 'leve', 'moderada', 'severa'][rgCat]);
+  if (pvlConc) extra.push(pvlConc);
+  if (ppmCat >= 1) extra.push(ppmCat === 1 ? 'desajuste prótesis-paciente moderado' : 'desajuste prótesis-paciente severo');
+  if (extra.length) pm_conclusion += '; ' + extra.join('; ');
+  pm_conclusion += '.';
+
+  // Actualizar cifras narrativas
+  setTxt('d_dvid', dvid.toFixed(1));
+  setTxt('d_dvid_idx', dvid_idx.toFixed(1));
+  setTxt('d_imvi', Math.round(imvi));
+  setTxt('d_rwt', rwt.toFixed(2));
+  setTxt('d_fevi', lvef_bip);
+  setTxt('d_sl', Math.round(sl_prom));
+  setTxt('d_vdbase', vd_base.toFixed(1));
+  setTxt('d_tapse', Math.round(tapse * 10));
+  setTxt('d_tvs', Math.round(tv_s * 100));
+  setTxt('d_ai_area', Math.round(aaid_4c));
+  setTxt('d_ai_vol', Math.round(laedv_idx));
+  setTxt('d_it_vmax', it_vmax.toFixed(2));
+  setTxt('d_psap', psap);
+
+  // Actualizar conclusiones
+  const concList = document.getElementById('lista_conclusiones');
+  let c1 = `Ventrículo izquierdo ${vi_tam_conc} y ${vi_geom_conc} con ${vi_sist_conc}.`;
+  if (lvef_bip > 0) c1 += ` FEVI: ${lvef_bip}% (Simpson biplano).`;
+  if (sl_prom !== 0) c1 += ` Strain longitudinal global: ${Math.round(sl_prom)}% (${sl_cat}).`;
+  let items = [
+    c1,
+    `Ventrículo derecho ${vd_dil ? 'dilatado' : 'de dimensiones normales'} con ${vd_disf ? 'disfunción sistólica' : 'función sistólica preservada'}.`,
+  ];
+  if (ai_conc) items.push(ai_conc);
+  items.push(pm_conclusion);
+  items.push("Resto de válvulas con morfología y flujos normales.");
+  if (it_vmax > 0) items.push(`${htp_cat}.`);
+  const newConcl = items.map(i => `<li>${i}</li>`).join('');
+  if (concList.dataset.manual === '1' && concList.innerHTML !== concList.dataset.auto) frozenNow.add('lista_conclusiones');
+  else { concList.innerHTML = newConcl; concList.dataset.auto = concList.innerHTML; delete concList.dataset.manual; }
+}
+
+function loadDemo() {
+  const demo = { pm_tipo: 'Bioprótesis porcina', pm_tam: 29, pm_fecha: '03/2021', pm_vmax: 1.6, pm_gmed: 4, pm_pht: 95, pm_vti: 28, pm_vc: 2, pm_jet: 2.5, pm_mov: 'Normal', pm_grosor: 'Ausente', pm_calc: 'Ausente', pm_anillo: 'Estable', pm_masa: 'No visualizado', pm_vp: 'Dominancia sistólica', pm_pvl: 'Ausente',
+    p_nombre: "MARTINEZ LOPEZ, DANIA MARCELA", p_id: "32184496", p_edad: 44, p_sexo: "F", p_ta: "135/73",
+    talla: 163, peso: 70, pad: "3",
+    sivd: 0.5, dvid: 3.9, ppvid: 0.7, dvis: 2.8, ppvis: 1.2,
+    diam_ao: 2.7, ao_asc: 2.7, diam_ai: 3.1, diam_tsvi: 2.0, vd_base: 3.3, vd_medio: 2.3, vci: 12.8, tapse: 1.9,
+    aaid_4c: 14.5, laedv_idx: 19.7,
+    sl_prom: -22, lvef_4c: 61, lvef_2c: 64,
+    it_vmax: 2.46, tv_s: 0.13,
+    vel_e: 0.81, tdesacel: 189, vel_a: 0.65, e_tabiq: 0.10, e_lat: 0.15,
+    tacel_vp: 126, vp_dpdt: 20.9, vmax_vp: 0.96,
+    tsvi_vmax: 1.18, tsvi_vmed: 0.76, tsvi_envti: 283, tsvi_vti: 21.7, fc: 91, va_vmax: 1.32
+  };
+  for (const [k, val] of Object.entries(demo)) {
+    const el = document.getElementById(k);
+    if (el) el.value = val;
+  }
+  recalc();
+}
+
+function clearAll() {
+  document.querySelectorAll('[data-manual]').forEach(el => { delete el.dataset.manual; });
+  pendingField = null;
+  document.querySelectorAll('input').forEach(i => {
+    if (i.id !== 'p_fecha' && i.id !== 'p_ventana') i.value = '';
+  });
+  document.querySelectorAll('select').forEach(s => { if (s.id.indexOf('pm_') === 0) s.value = ''; });
+  recalc();
+}
+
+// =========================================================================
+// DICTADO POR VOZ (Web Speech API): valores en cualquier orden + texto libre
+// =========================================================================
+// ==== VOICE_PURE_START
+// kind: num | select | text | digits | ta | ventana | sexo
+// hi  : valor máximo plausible; si se supera, se asume mm/cm/s y se divide entre 10 o 100
+// up  : si el valor es menor que lt, se multiplica por k (talla en metros, VCI en cm)
+// neg : el valor siempre es negativo (strain)
+const FIELDS = {
+  p_nombre: { label: 'Nombre', kind: 'text', aliases: ['nombre del paciente', 'nombre'] },
+  p_id: { label: 'Documento', kind: 'digits', aliases: ['numero de documento', 'documento', 'cedula', 'identificacion'] },
+  p_edad: { label: 'Edad', kind: 'num', unit: 'años', int: true, aliases: ['edad'] },
+  p_sexo: { label: 'Sexo', kind: 'sexo', aliases: [], say: '«paciente femenina» o «masculino»' },
+  p_ta: { label: 'TA', kind: 'ta', unit: 'mmHg', aliases: ['tension arterial', 'presion arterial', 'ta'] },
+  p_ventana: { label: 'Ventana', kind: 'ventana', aliases: ['ventana acustica', 'ventana'] },
+  talla: { label: 'Talla', kind: 'num', unit: 'cm', up: { lt: 3, k: 100 }, aliases: ['talla', 'estatura', 'altura'] },
+  peso: { label: 'Peso', kind: 'num', unit: 'kg', aliases: ['peso'] },
+  pad: { label: 'PAD', kind: 'select', options: [3, 8, 15], unit: 'mmHg', aliases: ['presion auricular derecha', 'presion de auricula derecha', 'presion en auricula derecha', 'pad'] },
+  fc: { label: 'FC', kind: 'num', unit: 'lpm', aliases: ['frecuencia cardiaca', 'frecuencia', 'fc'] },
+  pm_tipo: { label: 'Tipo de prótesis', kind: 'text', keepCase: true, aliases: ['tipo de protesis', 'modelo de la protesis', 'modelo de protesis', 'modelo'] },
+  pm_tam: { label: 'Tamaño prótesis', kind: 'num', unit: 'mm', aliases: ['tamano de la protesis', 'tamano protesis', 'tamano'] },
+  pm_fecha: { label: 'Fecha de implante', kind: 'text', keepCase: true, aliases: ['fecha de implante', 'implantada en', 'implante'] },
+  pm_vmax: { label: 'Vel. pico E prótesis', kind: 'num', unit: 'm/s', hi: 6, aliases: ['velocidad pico de la protesis', 'velocidad pico protesis', 'velocidad pico e', 'velocidad e transprotesica', 'velocidad maxima protesis', 'velocidad e', 'onda e'] },
+  pm_gmed: { label: 'Gradiente medio prótesis', kind: 'num', unit: 'mmHg', aliases: ['gradiente medio de la protesis', 'gradiente medio protesis', 'gradiente medio mitral', 'gradiente medio'] },
+  pm_pht: { label: 'PHT prótesis', kind: 'num', unit: 'ms', aliases: ['tiempo de hemipresion', 'tiempo de hemi presion', 'tiempo medio de presion', 'pht'] },
+  pm_vti: { label: 'VTI protésico', kind: 'num', unit: 'cm', aliases: ['vti protesico', 'vti de la protesis', 'vti protesis', 'integral protesica'] },
+  pm_vc: { label: 'Vena contracta', kind: 'num', unit: 'mm', hi: 15, up: { lt: 1.2, k: 10 }, aliases: ['ancho de la vena contracta', 'vena contracta', 'vc protesis'] },
+  pm_jet: { label: 'Área del jet', kind: 'num', unit: 'cm²', aliases: ['area del jet de regurgitacion', 'area del jet', 'area jet', 'area del chorro'] },
+  pm_eroa: { label: 'EROA', kind: 'num', unit: 'cm²', hi: 2, aliases: ['area del orificio regurgitante', 'orificio regurgitante efectivo', 'eroa'] },
+  pm_rvol: { label: 'Vol. regurgitante', kind: 'num', unit: 'ml', aliases: ['volumen regurgitante', 'vol regurgitante', 'rvol'] },
+  pm_rf: { label: 'Fracción regurgitante', kind: 'num', unit: '%', aliases: ['fraccion regurgitante', 'fraccion de regurgitacion'] },
+  pm_mov: { label: 'Movilidad de velos', kind: 'choice', aliases: ['movilidad de los velos', 'movilidad de velos', 'movilidad'], choices: [['normal', 'Normal'], ['reducida', 'Reducida'], ['restringida', 'Restringida (inmóvil)'], ['inmovil', 'Restringida (inmóvil)'], ['prolapso', 'Prolapso']] },
+  pm_grosor: { label: 'Engrosamiento de velos', kind: 'choice', aliases: ['engrosamiento de los velos', 'engrosamiento de velos', 'engrosamiento'], choices: [['ausente', 'Ausente'], ['leve', 'Leve'], ['moderado', 'Moderado'], ['severo', 'Severo']] },
+  pm_calc: { label: 'Calcificación de velos', kind: 'choice', aliases: ['calcificacion de los velos', 'calcificacion de velos', 'calcificacion'], choices: [['ausente', 'Ausente'], ['leve', 'Leve'], ['moderada', 'Moderada'], ['moderado', 'Moderada'], ['severa', 'Severa'], ['severo', 'Severa']] },
+  pm_anillo: { label: 'Anillo de sutura', kind: 'choice', aliases: ['anillo de sutura', 'anillo protesico', 'anillo'], choices: [['balanceo', 'Balanceo (rocking)'], ['rocking', 'Balanceo (rocking)'], ['estable', 'Estable'], ['normal', 'Estable']] },
+  pm_masa: { label: 'Trombo / pannus / vegetación', kind: 'choice', aliases: ['trombo pannus o vegetacion', 'masas protesicas', 'masas'], choices: [['trombo', 'Sospecha de trombo'], ['pannus', 'Sospecha de pannus'], ['vegetacion', 'Sospecha de vegetación'], ['no visualizado', 'No visualizado'], ['ninguno', 'No visualizado'], ['sin masas', 'No visualizado']] },
+  pm_vp: { label: 'Flujo venas pulmonares', kind: 'choice', aliases: ['flujo de venas pulmonares', 'flujo venoso pulmonar', 'venas pulmonares'], choices: [['inversion', 'Inversión sistólica'], ['aplanamiento', 'Aplanamiento sistólico'], ['atenuacion', 'Aplanamiento sistólico'], ['dominancia', 'Dominancia sistólica'], ['dominante', 'Dominancia sistólica']] },
+  pm_cw: { label: 'Contorno del jet CW', kind: 'choice', aliases: ['contorno del jet cw', 'contorno del jet', 'contorno cw'], choices: [['parabolico', 'Parabólico'], ['triangular', 'Pico precoz / triangular'], ['pico precoz', 'Pico precoz / triangular']] },
+  pm_pisa: { label: 'Convergencia de flujo', kind: 'choice', aliases: ['convergencia de flujo', 'convergencia'], choices: [['ausente', 'Ausente o mínima'], ['minima', 'Ausente o mínima'], ['intermedia', 'Intermedia'], ['grande', 'Grande']] },
+  pm_pvl: { label: 'Fuga paraprotésica', kind: 'choice', aliases: ['fuga paraprotesica', 'fuga paravalvular', 'leak paravalvular', 'fuga'], choices: [['ausente', 'Ausente'], ['leve', 'Leve'], ['moderada', 'Moderada'], ['severa', 'Severa'], ['grave', 'Severa']] },
+  pm_pvl_loc: { label: 'Ubicación de la fuga', kind: 'text', keepCase: true, aliases: ['ubicacion de la fuga', 'localizacion de la fuga', 'ubicacion'] },
+  sivd: { label: 'SIVd', kind: 'num', unit: 'cm', hi: 3.5, aliases: ['septum', 'tabique', 'septo', 'septum interventricular', 'tabique interventricular', 'sivd', 'si ve de'] },
+  dvid: { label: 'DVId', kind: 'num', unit: 'cm', hi: 9, aliases: ['diametro diastolico', 'diametro diastolico del ventriculo izquierdo', 'diametro diastole', 'diastole', 'diastolico', 'dvid', 'de ve i de'] },
+  ppvid: { label: 'PPVId', kind: 'num', unit: 'cm', hi: 3.5, aliases: ['pared posterior', 'pared posterior diastolica', 'ppvid'] },
+  dvis: { label: 'DVIs', kind: 'num', unit: 'cm', hi: 8, aliases: ['diametro sistolico', 'diametro sistolico del ventriculo izquierdo', 'diametro sistole', 'sistole', 'sistolico', 'dvis', 'de ve i ese'] },
+  ppvis: { label: 'PPVIs', kind: 'num', unit: 'cm', hi: 3.5, aliases: ['pared posterior sistolica', 'ppvis'] },
+  diam_ao: { label: 'Diam Ao', kind: 'num', unit: 'cm', hi: 6, aliases: ['raiz aortica', 'diametro aortico', 'diametro aorta', 'diametro ao', 'aorta'] },
+  ao_asc: { label: 'Ao asc', kind: 'num', unit: 'cm', hi: 6, aliases: ['aorta ascendente', 'ao ascendente', 'ao asc'] },
+  diam_ai: { label: 'Diam AI', kind: 'num', unit: 'cm', hi: 7, aliases: ['diametro auricula izquierda', 'diametro de la auricula izquierda', 'diametro ai'] },
+  diam_tsvi: { label: 'Diam TSVI', kind: 'num', unit: 'cm', hi: 3.5, aliases: ['diametro tsvi', 'diametro del tracto de salida', 'diametro tracto de salida', 'tracto de salida'] },
+  vd_base: { label: 'Base VD', kind: 'num', unit: 'cm', hi: 6, aliases: ['diametro basal', 'diametro basal del vd', 'ventriculo derecho base', 'base vd', 'basal vd', 'vd basal', 'vd base'] },
+  vd_medio: { label: 'Medio VD', kind: 'num', unit: 'cm', hi: 5, aliases: ['diametro medio', 'ventriculo derecho medio', 'medio vd', 'vd medio'] },
+  vci: { label: 'VCI', kind: 'num', unit: 'mm', up: { lt: 5, k: 10 }, aliases: ['vena cava', 'vena cava inferior', 'vci'] },
+  tapse: { label: 'TAPSE', kind: 'num', unit: 'cm', hi: 4, aliases: ['tapse', 'tap se', 'tapce'] },
+  aaid_4c: { label: 'Área aurícula izq. A4C', kind: 'num', unit: 'cm²', aliases: ['area auricula 4 camaras', 'area auricula izquierda 4 camaras', 'area de la auricula izquierda', 'area auricula izquierda', 'area ai 4 camaras', 'area ai 4c', 'area ai'] },
+  laedv_idx: { label: 'Vol AI biplano index', kind: 'num', unit: 'ml/m²', aliases: ['volumen indexado de la auricula izquierda', 'volumen auricula izquierda indexado', 'volumen ai biplano indexado', 'volumen ai biplano index', 'volumen ai indexado', 'volumen ai index', 'volumen ai biplano', 'vol ai biplano', 'volumen indexado', 'lavi'] },
+  sl_prom: { label: 'G pico SL Full (Prom)', kind: 'num', unit: '%', neg: true, aliases: ['strain longitudinal global', 'strain global', 'strain promedio', 'strain', 'g pico sl', 'gpico sl'] },
+  lvef_4c: { label: 'FEVI 4C', kind: 'num', unit: '%', aliases: ['fevi 4 camaras', 'fraccion de eyeccion 4 camaras', 'fevi 4c', 'fevi a4c'] },
+  lvef_2c: { label: 'FEVI 2C', kind: 'num', unit: '%', aliases: ['fevi 2 camaras', 'fraccion de eyeccion 2 camaras', 'fevi 2c', 'fevi a2c'] },
+  it_vmax: { label: 'IT Vmáx', kind: 'num', unit: 'm/s', hi: 6, aliases: ['velocidad tricuspidea', 'regurgitacion tricuspidea', 'insuficiencia tricuspidea', 'velocidad de insuficiencia tricuspidea', 'it vmax', 'vmax it'] },
+  tv_s: { label: "TV S'", kind: 'num', unit: 'm/s', hi: 0.3, aliases: ['s prima tricuspidea', 'onda s tricuspidea', 'anillo tricuspideo', 's prima', 'onda s', 'tv s'] },
+  tacel_vp: { label: 'T acel. VP', kind: 'num', unit: 'ms', aliases: ['tiempo de aceleracion pulmonar', 'aceleracion pulmonar', 'tiempo de aceleracion'] },
+  vp_dpdt: { label: 'VP dp/dt', kind: 'num', unit: 'mmHg/s', aliases: ['dp dt pulmonar', 'dpdt pulmonar', 'vp dp dt', 'dp dt'] },
+  vmax_vp: { label: 'Vmáx VP', kind: 'num', unit: 'm/s', hi: 2.5, aliases: ['velocidad pulmonar', 'velocidad maxima pulmonar', 'vmax pulmonar', 'vmax vp'] },
+  tsvi_vmax: { label: 'TSVI Vmáx', kind: 'num', unit: 'm/s', hi: 6, aliases: ['velocidad tsvi', 'velocidad maxima tsvi', 'velocidad maxima del tsvi', 'tsvi vmax', 'vmax tsvi'] },
+  tsvi_vmed: { label: 'TSVI Vmedia', kind: 'num', unit: 'm/s', hi: 5, aliases: ['velocidad media tsvi', 'velocidad media del tsvi', 'tsvi vmedia', 'vmedia tsvi'] },
+  tsvi_envti: { label: 'TSVI Env.Ti', kind: 'num', unit: 'ms', aliases: ['tiempo de eyeccion', 'envolvente tsvi', 'tsvi env ti'] },
+  tsvi_vti: { label: 'TSVI VTI', kind: 'num', unit: 'cm', aliases: ['vti tsvi', 'vti del tsvi', 'tsvi vti', 'integral tsvi'] },
+  va_vmax: { label: 'Vmáx VA', kind: 'num', unit: 'm/s', hi: 6, aliases: ['velocidad aortica', 'velocidad maxima aortica', 'vmax aortica', 'vmax va'] }
+};
+
+const U1 = Object.assign(Object.create(null), { cero: 0, un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20, veintiun: 21, veintiuno: 21, veintidos: 22, veintitres: 23, veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29 });
+const T10 = Object.assign(Object.create(null), { treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90 });
+const H100 = Object.assign(Object.create(null), { cien: 100, ciento: 100, doscientos: 200, trescientos: 300, cuatrocientos: 400, quinientos: 500, seiscientos: 600, setecientos: 700, ochocientos: 800, novecientos: 900 });
+const VENT = Object.assign(Object.create(null), { buena: 'Buena', aceptable: 'Aceptable', limitada: 'Limitada', optima: 'Óptima', suboptima: 'Subóptima', regular: 'Regular', mala: 'Mala', pobre: 'Pobre' });
+
+// Lee un entero escrito en palabras ("sesenta y uno") a partir de la posición i
+function readInt(t, i) {
+  let j = i, total = 0;
+  if (j < t.length && H100[t[j]] !== undefined) { total += H100[t[j]]; j++; }
+  if (j < t.length && T10[t[j]] !== undefined) {
+    total += T10[t[j]]; j++;
+    if (t[j] === 'y' && U1[t[j + 1]] > 0 && U1[t[j + 1]] < 10) { total += U1[t[j + 1]]; j += 2; }
+  } else if (j < t.length && U1[t[j]] !== undefined) { total += U1[t[j]]; j++; }
+  return j > i ? [total, j] : null;
+}
+
+// Minúsculas, sin tildes, decimales con coma -> punto, "135/73" -> "135 sobre 73"
+function normBase(raw) {
+  let s = String(raw).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  s = s.replace(/[−–—]/g, '-');
+  s = s.replace(/['’´`"“”]/g, '');
+  s = s.replace(/(\d)\s+(?:coma|punto)\s+(\d)/g, '$1.$2');
+  s = s.replace(/(\d)[,.](?=\d)/g, '$1.');
+  s = s.replace(/(\d)\s*\/\s*(\d)/g, '$1 sobre $2');
+  s = s.replace(/(^|\s)\.(?=\d)/g, '$1 0.');
+  s = s.replace(/-\s+(?=\d)/g, '-');
+  s = s.replace(/[%;:!?¿¡()]/g, ' ').replace(/,/g, ' ').replace(/[\/·]/g, ' ');
+  s = s.replace(/\.(?!\d)/g, ' ');
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+// "cuatro cámaras" -> "4 camaras"; "dos coma cuarenta y seis" -> "2.46"; "menos diecinueve" -> "-19"
+function wordsToNumbers(s) {
+  const t = s.split(' ').filter(Boolean), out = [];
+  for (let i = 0; i < t.length;) {
+    let neg = false, j = i;
+    if (t[j] === 'menos') { neg = true; j++; }
+    const r = j < t.length ? readInt(t, j) : null;
+    if (r) {
+      let val = r[0], k = r[1], str = String(val);
+      if (t[k] === 'coma' || t[k] === 'punto') {
+        let m = k + 1, frac = '';
+        while (t[m] === 'cero') { frac += '0'; m++; }
+        for (;;) {
+          if (/^\d+$/.test(t[m] || '')) { frac += t[m]; m++; break; }
+          const q = readInt(t, m);
+          if (!q || !(q[0] < 10 || /^0*$/.test(frac))) break;
+          frac += String(q[0]); m = q[1];
+          if (q[0] >= 10) break;
+        }
+        if (frac !== '') { str += '.' + frac; k = m; }
+      }
+      out.push((neg ? '-' : '') + str); i = k; continue;
+    }
+    if (neg) {
+      if (j < t.length && /^\d/.test(t[j])) { out.push('-' + t[j]); i = j + 1; continue; }
+      out.push('menos'); i = j; continue;
+    }
+    out.push(t[i]); i++;
+  }
+  return out.join(' ');
+}
+
+// "d v i d" / "t a p s e" -> "dvid" / "tapse"
+function collapseLetters(s) {
+  const t = s.split(' '), out = [];
+  for (let i = 0; i < t.length;) {
+    let j = i;
+    while (j < t.length && /^[a-z]$/.test(t[j]) && t[j] !== 'y') j++;
+    if (j - i >= 3) { out.push(t.slice(i, j).join('')); i = j; } else { out.push(t[i]); i++; }
+  }
+  return out.join(' ');
+}
+
+function normalizeForVoice(raw) { return collapseLetters(wordsToNumbers(normBase(raw))); }
+
+// Clave fonética aproximada del español (b/v, c/s/z/k, h muda, ll/y, g/j, letras repetidas)
+function phon(s) {
+  return s.replace(/ll/g, 'y').replace(/qu/g, 'k').replace(/c(?=[ei])/g, 's').replace(/c/g, 'k').replace(/z/g, 's')
+    .replace(/v/g, 'b').replace(/h/g, '').replace(/w/g, 'u').replace(/g(?=[ei])/g, 'j').replace(/x/g, 'ks')
+    .replace(/([a-z])\1+/g, '$1');
+}
+// Distancia de edición (Levenshtein)
+function lev(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+
+const ALIASES = [];
+function buildAliases() {
+  ALIASES.length = 0;
+  for (const [id, f] of Object.entries(FIELDS)) {
+    for (const a of f.aliases) {
+      const key = phon(a.replace(/ /g, ''));
+      // Tolerancia: nombres cortos/siglas exactos; medianos 1 letra; largos 2
+      ALIASES.push({
+        alias: a, id, toks: a.split(' '), key, th: key.length <= 5 ? 0 : (key.length <= 13 ? 1 : 2),
+        re: new RegExp('(?<![a-z0-9])' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9])', 'g')
+      });
+    }
+  }
+  ALIASES.sort((x, y) => y.alias.length - x.alias.length);
+}
+buildAliases();
+
+const FILLER = new Set(['de', 'del', 'el', 'la', 'los', 'las', 'y', 'con', 'es', 'en', 'un', 'una', 'mide', 'igual', 'a', 'sobre']);
+
+// Segunda pasada: palabras mal transcritas ("septm", "sectum", "diametro diastolica") que se parecen
+// a un parámetro y van seguidas de un número. Si dos parámetros distintos empatan, se descarta.
+function fuzzySpans(s, taken) {
+  const toks = [], re = /\S+/g;
+  let m;
+  while ((m = re.exec(s))) toks.push({ w: m[0], a: m.index, b: m.index + m[0].length });
+  const isNum = w => /^-?\d+(?:\.\d+)?$/.test(w);
+  const out = [];
+  const used = t => taken.some(x => t.a < x.b && t.b > x.a) || out.some(x => t.a < x.b && t.b > x.a);
+  for (let i = 0; i < toks.length; i++) {
+    const t0 = toks[i];
+    if (used(t0) || isNum(t0.w) || FILLER.has(t0.w) || t0.w.length < 3) continue;
+    const cands = [];
+    for (const e of ALIASES) {
+      const n = e.toks.length;
+      if (i + n > toks.length) continue;
+      const win = toks.slice(i, i + n);
+      if (win.some(used)) continue;
+      let k = i + n;
+      if (k < toks.length && FILLER.has(toks[k].w)) k++;
+      const ok = k < toks.length ? isNum(toks[k].w) : e.key.length >= 6;
+      if (!ok) continue;
+      const d = lev(phon(win.map(t => t.w).join('')), e.key);
+      if (d <= e.th) cands.push({ d, id: e.id, n });
+    }
+    if (!cands.length) continue;
+    const dmin = Math.min(...cands.map(c => c.d));
+    const best = cands.filter(c => c.d === dmin);
+    if (new Set(best.map(c => c.id)).size > 1) continue;
+    const n = Math.max(...best.map(c => c.n));
+    out.push({ a: t0.a, b: toks[i + n - 1].b, id: best[0].id, fuzzy: true });
+    i += n - 1;
+  }
+  return out;
+}
+
+// Ubica cada nombre de parámetro en la frase (primero los más largos, sin solaparse)
+function findSpans(s) {
+  const spans = [];
+  for (const e of ALIASES) {
+    e.re.lastIndex = 0;
+    let m;
+    while ((m = e.re.exec(s))) {
+      const a = m.index, b = a + m[0].length;
+      if (!spans.some(x => a < x.b && b > x.a)) spans.push({ a, b, id: e.id });
+    }
+  }
+  return spans.concat(fuzzySpans(s, spans)).sort((x, y) => x.a - y.a);
+}
+
+function readValue(id, chunk) {
+  const f = FIELDS[id];
+  switch (f.kind) {
+    case 'num':
+    case 'select': { const m = chunk.match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; }
+    case 'digits': { const m = chunk.match(/\d[\d.\s]*/); const d = m ? m[0].replace(/\D/g, '') : ''; return d.length >= 5 ? d : null; }
+    case 'text': { const t = chunk.trim(); return t || null; }
+    case 'choice': { let best = null; for (const [k, lab] of f.choices) { if (new RegExp('(?<![a-z])' + k + '(?![a-z])').test(chunk) && (!best || k.length > best[0].length)) best = [k, lab]; } return best ? best[1] : null; }
+    case 'ta': { const m = chunk.match(/(\d{2,3})\D+?(\d{2,3})/); return m ? m[1] + '/' + m[2] : null; }
+    case 'ventana': { const m = chunk.match(/\b(buena|aceptable|limitada|optima|suboptima|regular|mala|pobre)\b/); return m ? VENT[m[1]] : null; }
+  }
+  return null;
+}
+
+// Devuelve las asignaciones {id, value} halladas en una frase dictada.
+// pendingId: parámetro que quedó sin valor al final de la frase anterior.
+function extract(raw, pendingId) {
+  let s = normalizeForVoice(raw);
+  const assign = [], warn = [], unknown = [];
+  let pending = null;
+  const sx = /\b(femenin[oa]|mujer)\b/.test(s) ? 'F' : (/\b(masculin[oa]|hombre|varon)\b/.test(s) ? 'M' : null);
+  if (sx) {
+    assign.push({ id: 'p_sexo', value: sx });
+    s = s.replace(/\b(sexo|genero|femenin[oa]|mujer|masculin[oa]|hombre|varon)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  const spans = findSpans(s);
+  const restAfterNumber = c => c.replace(/^.*?-?\d+(?:\.\d+)?/, '');
+  const firstA = spans.length ? spans[0].a : s.length;
+  const head = s.slice(0, firstA);
+  let headLeft = head;
+  if (pendingId) {
+    const val = readValue(pendingId, head);
+    if (val !== null) { assign.push({ id: pendingId, value: val }); headLeft = restAfterNumber(head); }
+  }
+  if (/\d/.test(headLeft)) unknown.push(headLeft.trim());
+  spans.forEach((sp, i) => {
+    const next = i + 1 < spans.length ? spans[i + 1].a : s.length;
+    const chunk = s.slice(sp.b, next);
+    const val = readValue(sp.id, chunk);
+    if (val !== null) {
+      assign.push({ id: sp.id, value: val });
+      const k = FIELDS[sp.id].kind;
+      if (k === 'num' || k === 'select') { const rest = restAfterNumber(chunk); if (/\d/.test(rest)) unknown.push(rest.trim()); }
+    } else if (i === spans.length - 1) pending = sp.id;
+    else warn.push('Falta el valor de ' + FIELDS[sp.id].label);
+  });
+  return { assign, warn, unknown, pending, heard: s };
+}
+
+// Ajusta unidades: mm -> cm, cm/s -> m/s, m -> cm, signo del strain
+function fitValue(id, v) {
+  const f = FIELDS[id];
+  let note = '';
+  if (f.up && v > 0 && v < f.up.lt) { v *= f.up.k; note = '×' + f.up.k; }
+  if (f.hi && v > f.hi) {
+    for (const d of [10, 100]) { if (v / d <= f.hi) { v /= d; note = '÷' + d; break; } }
+  }
+  if (f.neg && v > 0) { v = -v; note = note ? note + ', negativo' : 'negativo'; }
+  if (f.int) v = Math.round(v);
+  v = Math.round(v * 1000) / 1000;
+  return { v, note };
+}
+
+// Texto libre: "punto", "coma", "dos puntos" -> signos; mayúscula inicial; espacios
+function formatDictation(raw, before) {
+  let t = String(raw).trim();
+  t = t.replace(/\s*\bpunto y coma\b/gi, ';').replace(/\s*\bdos puntos\b/gi, ':')
+    .replace(/\s*\b(?:punto y aparte|punto final|punto)\b/gi, '.').replace(/\s*\bcoma\b/gi, ',');
+  t = t.replace(/([.,;:])(?=[^\s.,;:\d])/g, '$1 ');
+  const prev = before.replace(/\s+$/, '');
+  if (prev === '' || /[.!?]$/.test(prev)) t = t.charAt(0).toUpperCase() + t.slice(1);
+  t = t.replace(/([.!?]\s+)(\p{Ll})/gu, (m, a, b) => a + b.toUpperCase());
+  const needSpace = before !== '' && !/[\s(]$/.test(before) && !/^[.,;:]/.test(t);
+  return (needSpace ? ' ' : '') + t;
+}
+// Interpreta lo que el médico escribe al "enseñar" una palabra: sigla, etiqueta o nombre hablado
+function resolveField(txt) {
+  const q = normalizeForVoice(txt);
+  if (!q) return null;
+  for (const [id, f] of Object.entries(FIELDS)) {
+    if (normBase(f.label) === q || id.replace(/_/g, ' ') === q || f.aliases.includes(q)) return id;
+  }
+  const key = phon(q.replace(/ /g, ''));
+  let best = null, tie = false;
+  for (const e of ALIASES) {
+    const d = lev(key, e.key);
+    if (d <= 1) {
+      if (!best || d < best.d) { best = { id: e.id, d }; tie = false; }
+      else if (d === best.d && e.id !== best.id) tie = true;
+    }
+  }
+  return best && !tie ? best.id : null;
+}
+// ==== VOICE_PURE_END
+
+// ---------------------------- Interfaz de voz ----------------------------
+const $ = id => document.getElementById(id);
+let rec = null, voiceMode = null, wantOn = false, pendingField = null;
+let restartTimer = null, errCount = 0, voiceLang = 'es-CO';
+let lastEditable = null, lastRange = null;
+
+function flash(el) {
+  el.classList.remove('flash-ok'); void el.offsetWidth; el.classList.add('flash-ok');
+  setTimeout(() => el.classList.remove('flash-ok'), 1600);
+}
+function setStatus(t) { const s = $('voiceStatus'); s.style.display = 'block'; s.textContent = t; }
+function logLine(text, cls, onclick) {
+  const box = $('voiceLog'); box.style.display = 'block';
+  const d = document.createElement('div'); d.textContent = text; if (cls) d.className = cls;
+  if (onclick) { d.onclick = onclick; d.style.cursor = 'pointer'; d.style.textDecoration = 'underline'; }
+  box.prepend(d);
+  while (box.children.length > 12) box.removeChild(box.lastChild);
+}
+function markTarget() {
+  document.querySelectorAll('.dictation-target').forEach(e => e.classList.remove('dictation-target'));
+  if (wantOn && voiceMode === 'text' && lastEditable) lastEditable.classList.add('dictation-target');
+}
+function refreshButtons() {
+  const vOn = wantOn && voiceMode === 'values', tOn = wantOn && voiceMode === 'text';
+  $('btnMic').classList.toggle('listening', vOn);
+  $('btnMic').textContent = vOn ? '⏹️ Detener dictado' : '🎙️ Dictar valores';
+  $('btnTxt').classList.toggle('listening', tOn);
+  $('btnTxt').textContent = tOn ? '⏹️ Detener dictado' : '📝 Dictar texto';
+}
+function statusText() {
+  return voiceMode === 'text'
+    ? '📝 Escuchando (texto): lo que diga se escribe en el campo resaltado; cambie de campo con un clic. Diga «punto» o «coma» para puntuar y «detener dictado» para terminar.'
+    : '🎙️ Escuchando (valores): diga parámetro y valor, en cualquier orden y varios seguidos, p. ej. «septum 9, diámetro diastólico 4,5, TAPSE 19, FEVI 4 cámaras 61». Diga «detener dictado» para terminar.';
+}
+
+function applyAssignments(list) {
+  for (const a of list) {
+    const f = FIELDS[a.id], el = $(a.id);
+    if (!f || !el) continue;
+    let shown;
+    if (f.kind === 'num') {
+      const r = fitValue(a.id, a.value);
+      el.value = r.v; shown = r.v + ' ' + (f.unit || '') + (r.note ? ' (' + r.note + ')' : '');
+    } else if (f.kind === 'select') {
+      const o = f.options.reduce((b, x) => Math.abs(x - a.value) < Math.abs(b - a.value) ? x : b);
+      el.value = String(o); shown = o + ' ' + f.unit;
+    } else if (f.kind === 'sexo') {
+      el.value = a.value; shown = a.value === 'F' ? 'Femenino' : 'Masculino';
+    } else if (f.kind === 'text') {
+      el.value = f.keepCase ? String(a.value).replace(/^./, c => c.toUpperCase()) : String(a.value).toUpperCase(); shown = el.value;
+    } else { el.value = a.value; shown = a.value; }
+    flash(el);
+    logLine('✓ ' + f.label + ': ' + shown.trim());
+  }
+  recalc();
+  if (frozenNow.size) logLine('⚠ Hay textos editados a mano (subrayado naranja) que no se actualizan con lo dictado. Pulse «↻ Regenerar textos» para generarlos de nuevo.', 'warn');
+}
+
+function insertDictation(text) {
+  const el = lastEditable;
+  if (!el) { logLine('⚠ Haga clic primero en el campo donde quiere dictar', 'warn'); return; }
+  if (el.tagName === 'INPUT') {
+    const s = el.selectionStart == null ? el.value.length : el.selectionStart;
+    const e = el.selectionEnd == null ? s : el.selectionEnd;
+    const t = formatDictation(text, el.value.slice(0, s));
+    el.value = el.value.slice(0, s) + t + el.value.slice(e);
+    const p = s + t.length; try { el.setSelectionRange(p, p); } catch (_) {}
+    flash(el);
+  } else {
+    el.focus();
+    const sel = window.getSelection();
+    if (lastRange && el.contains(lastRange.startContainer)) { sel.removeAllRanges(); sel.addRange(lastRange); }
+    else { const r = document.createRange(); r.selectNodeContents(el); r.collapse(false); sel.removeAllRanges(); sel.addRange(r); }
+    const range = sel.getRangeAt(0);
+    const pre = document.createRange(); pre.selectNodeContents(el); pre.setEnd(range.startContainer, range.startOffset);
+    const t = formatDictation(text, pre.toString());
+    document.execCommand('insertText', false, t);
+    lastRange = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+  }
+  logLine('✎ ' + text.trim());
+}
+
+function handleFinal(text) {
+  const n = normBase(text);
+  if (/\b(detener|parar|terminar|finalizar) (el )?dictado\b/.test(n)) { stopVoice(); return; }
+  if (voiceMode === 'text') { insertDictation(text); return; }
+  logLine('🎧 ' + text.trim(), 'heard');
+  const r = extract(text, pendingField);
+  pendingField = r.pending;
+  if (r.assign.length) applyAssignments(r.assign);
+  r.warn.forEach(w => logLine('⚠ ' + w, 'warn'));
+  r.unknown.forEach(u => logLine('⚠ No reconocí «' + u + '». Haga clic aquí para indicarme a qué parámetro corresponde.', 'warn learn', () => teach(u, text)));
+  if (r.pending) logLine('… esperando el valor de ' + FIELDS[r.pending].label, 'wait');
+  else if (!r.assign.length && !r.warn.length && !r.unknown.length) logLine('⚠ No reconocí ningún parámetro en «' + text.trim() + '»', 'warn');
+}
+
+// ----- Palabras aprendidas (se guardan en este navegador) -----
+let learned = {};
+const LS_KEY = 'ecoVozSiglasAprendidas';
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function saveLearned() { try { localStorage.setItem(LS_KEY, JSON.stringify(learned)); } catch (_) {} }
+function addAlias(alias, id, persist) {
+  const a = normalizeForVoice(alias);
+  if (!a || !FIELDS[id]) return false;
+  if (!FIELDS[id].aliases.includes(a)) { FIELDS[id].aliases.push(a); buildAliases(); }
+  learned[a] = id;
+  if (persist) saveLearned();
+  return true;
+}
+function loadLearned() {
+  try {
+    const o = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+    for (const [a, id] of Object.entries(o)) addAlias(a, id, false);
+  } catch (_) {}
+}
+function clearLearned() {
+  for (const [a, id] of Object.entries(learned)) { if (FIELDS[id]) FIELDS[id].aliases = FIELDS[id].aliases.filter(x => x !== a); }
+  learned = {}; buildAliases();
+  try { localStorage.removeItem(LS_KEY); } catch (_) {}
+  buildHelp();
+}
+function teach(unknownText, originalText) {
+  const words = normalizeForVoice(unknownText).split(' ').filter(Boolean);
+  let idx = words.findIndex(w => /^-?\d/.test(w));
+  if (idx < 0) idx = words.length;
+  const cand = words.slice(Math.max(0, idx - 2), idx).filter(w => w.length > 1);
+  if (!cand.length) return;
+  const alias = cand.join(' ');
+  const ans = prompt('El micrófono entendió «' + alias + '». ¿A qué parámetro corresponde? Escriba su sigla o nombre (por ejemplo: SIVd, DVId, TAPSE, FEVI 4 cámaras).', '');
+  if (!ans) return;
+  const id = resolveField(ans);
+  if (!id) { alert('No encontré un parámetro llamado «' + ans + '». Revise la Guía de voz para ver los nombres disponibles.'); return; }
+  addAlias(alias, id, true); buildHelp();
+  logLine('✓ Aprendido: «' + alias + '» = ' + FIELDS[id].label, 'wait');
+  handleFinal(originalText);
+}
+function learnedHelp() {
+  const e = Object.entries(learned);
+  if (!e.length) return '';
+  return '<div style="margin-top:4px"><b>Siglas aprendidas:</b> ' + e.map(([a, id]) => '«' + esc(a) + '» → ' + esc(FIELDS[id].label)).join(' · ') +
+    ' <button class="btn-clear" onmousedown="event.preventDefault()" onclick="clearLearned()">Borrar</button></div>';
+}
+
+function fail(msg) {
+  wantOn = false; clearTimeout(restartTimer); rec = null;
+  refreshButtons(); markTarget(); setStatus('⚠️ ' + msg);
+}
+function stopVoice(silent) {
+  wantOn = false; clearTimeout(restartTimer);
+  const r = rec; rec = null;
+  try { if (r) r.stop(); } catch (_) {}
+  refreshButtons(); markTarget();
+  if (!silent) setStatus('⏹️ Dictado detenido.');
+}
+
+function launch(SR) {
+  const me = new SR();
+  rec = me;
+  me.lang = voiceLang; me.continuous = true; me.interimResults = true; me.maxAlternatives = 1;
+  me.onstart = () => { if (me !== rec) return; setStatus(statusText()); refreshButtons(); markTarget(); };
+  me.onresult = (ev) => {
+    if (me !== rec) return;
+    errCount = 0;
+    let interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const r = ev.results[i];
+      if (r.isFinal) handleFinal(r[0].transcript); else interim += r[0].transcript;
+    }
+    if (wantOn && me === rec) setStatus(statusText() + (interim.trim() ? '\n… «' + interim.trim() + '»' : ''));
+  };
+  me.onerror = (ev) => {
+    if (me !== rec) return;
+    const e = ev.error;
+    if (e === 'no-speech' || e === 'aborted') return;
+    if (e === 'language-not-supported' && voiceLang !== 'es-ES') { voiceLang = 'es-ES'; return; }
+    errCount++;
+    if (e === 'not-allowed' || e === 'service-not-allowed') fail('Sin permiso de micrófono. Permítalo en el navegador (candado de la barra de direcciones) y vuelva a intentarlo.');
+    else if (e === 'audio-capture') fail('No se detecta un micrófono.');
+    else if (e === 'network') fail('Sin conexión: el reconocimiento de voz de Chrome/Edge necesita internet.');
+    else if (errCount > 4) fail('Error de reconocimiento: ' + e);
+  };
+  me.onend = () => {
+    if (me !== rec) return;
+    if (wantOn) {
+      clearTimeout(restartTimer);
+      restartTimer = setTimeout(() => {
+        if (!wantOn) return;
+        try { launch(SR); } catch (_) { fail('No se pudo reiniciar el micrófono.'); }
+      }, 250);
+    } else refreshButtons();
+  };
+  me.start();
+}
+
+function startVoice(mode) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Este navegador no soporta reconocimiento de voz. Use Google Chrome o Microsoft Edge.'); return; }
+  if (wantOn && voiceMode === mode) { stopVoice(); return; }
+  const switching = wantOn;
+  if (switching) stopVoice(true);
+  if (mode === 'text' && !lastEditable) {
+    setStatus('Haga clic en el campo del informe donde quiere dictar (p. ej. Válvula mitral) y pulse «Dictar texto» de nuevo.');
+    return;
+  }
+  voiceMode = mode; wantOn = true; pendingField = null; errCount = 0;
+  refreshButtons(); markTarget();
+  if (switching) setTimeout(() => { if (wantOn && voiceMode === mode) { try { launch(SR); } catch (_) { fail('No se pudo iniciar el micrófono.'); } } }, 300);
+  else { try { launch(SR); } catch (_) { fail('No se pudo iniciar el micrófono.'); } }
+}
+
+// Qué campo recibe el texto dictado (clic en un campo editable del informe)
+document.addEventListener('focusin', (e) => {
+  const t = e.target;
+  if (t && (t.isContentEditable || (t.tagName === 'INPUT' && t.type === 'text'))) {
+    lastEditable = (t.closest && t.closest('[contenteditable="true"]')) || t;
+    markTarget();
+  }
+});
+document.addEventListener('selectionchange', () => {
+  const sel = window.getSelection();
+  if (!sel || !sel.rangeCount) return;
+  const n = sel.anchorNode;
+  const host = n && (n.nodeType === 1 ? n : n.parentElement);
+  const ed = host && host.closest && host.closest('[contenteditable="true"]');
+  if (ed) { lastEditable = ed; lastRange = sel.getRangeAt(0).cloneRange(); markTarget(); }
+});
+// Si el médico edita a mano un texto automático, no se vuelve a sobrescribir al dictar otro valor
+document.addEventListener('input', (e) => {
+  const ed = e.target && e.target.closest && e.target.closest('[contenteditable="true"]');
+  if (ed) ed.dataset.manual = '1';
+});
+
+function regenerateText() {
+  if (!confirm('Se vuelven a generar los textos automáticos (ventrículos, aurículas, vena cava y conclusiones) y se descartan sus ediciones manuales. ¿Continuar?')) return;
+  document.querySelectorAll('[data-manual]').forEach(el => { delete el.dataset.manual; });
+  recalc();
+}
+
+// ------------------------------- Guía de voz -------------------------------
+const PRETTY = { diametro: 'diámetro', diastolico: 'diastólico', diastolica: 'diastólica', sistolico: 'sistólico', sistolica: 'sistólica', camaras: 'cámaras', auricula: 'aurícula', tricuspidea: 'tricuspídea', aortica: 'aórtica', aceleracion: 'aceleración', desaceleracion: 'desaceleración', eyeccion: 'eyección', fraccion: 'fracción', presion: 'presión', tension: 'tensión', cedula: 'cédula', numero: 'número', acustica: 'acústica', maxima: 'máxima', raiz: 'raíz', ventriculo: 'ventrículo', cardiaca: 'cardíaca', area: 'área', regurgitacion: 'regurgitación', identificacion: 'identificación', tsvi: 'TSVI', vd: 'VD', ai: 'AI', vp: 'VP', vti: 'VTI', vmax: 'Vmáx', tapse: 'TAPSE', sivd: 'SIVd', dvid: 'DVId', dvis: 'DVIs', ppvid: 'PPVId', ppvis: 'PPVIs', fevi: 'FEVI', aplax: 'APLAX', pad: 'PAD', fc: 'FC', ta: 'TA', vci: 'VCI', e: 'E', a: 'A', s: 'S', it: 'IT', tv: 'TV', ao: 'Ao' };
+function pretty(a) { return a.split(' ').map(w => PRETTY[w] || w).join(' '); }
+function buildHelp() {
+  const items = Object.values(FIELDS).map(f => {
+    const say = f.say || (f.aliases.length ? '«' + f.aliases.slice(0, 2).map(pretty).join('» o «') + '»' : '');
+    return say ? '<div><b>' + f.label + '</b> ' + say + '</div>' : '';
+  }).join('');
+  $('voiceHelp').innerHTML =
+    '<div><b>Valores:</b> diga el parámetro y su valor, en cualquier orden y varios seguidos: «septum 9, diámetro diastólico 4,5, TAPSE 19». ' +
+    'Acepta decimales con coma, números hablados («dos coma cuarenta y seis»), «menos» y unidades en mm o cm/s (se convierten solas a cm y m/s). El strain siempre queda negativo.</div>' +
+    '<div style="margin-top:4px"><b>Paciente:</b> «edad 44, paciente femenina, tensión arterial 135 sobre 73, talla 1,63, peso 70». ' +
+    'El nombre se dicta al final de la frase: «nombre Martínez López Dania».</div>' +
+    '<div style="margin-top:4px"><b>Texto libre:</b> haga clic en un campo de texto del informe (p. ej. Válvula mitral), pulse «Dictar texto» y hable. ' +
+    'Diga «punto», «coma» o «dos puntos» para puntuar. Para reemplazar un texto, selecciónelo antes de dictar.</div>' +
+    '<div style="margin-top:4px"><b>Si no entiende una palabra:</b> el navegador a veces la transcribe distinto («septm» en vez de «septum»). El sistema tolera errores leves; si aun así falla, haga clic en la línea amarilla del registro e indíquele a qué parámetro corresponde: lo recordará.</div>' +
+    '<div style="margin-top:4px"><b>Parar:</b> diga «detener dictado». Requiere Chrome o Edge, internet y permiso de micrófono.</div>' +
+    learnedHelp() +
+    '<div class="grid">' + items + '</div>';
+}
+function toggleHelp() { const h = $('voiceHelp'); h.style.display = h.style.display === 'block' ? 'none' : 'block'; }
+
+loadLearned();
+buildHelp();
+refreshButtons();
+
+// ----------- Impresión / PDF: no se imprime lo que no se llenó -----------
+function prepararImpresion() {
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const hide = e => { if (e) e.classList.add('print-hide'); };
+  const hidden = e => e.classList.contains('print-hide');
+  const filled = id => { const e = document.getElementById(id); return !!e && String(e.value).trim() !== ''; };
+  $$('.print-hide').forEach(e => e.classList.remove('print-hide'));
+
+  // Datos del paciente y antropometría
+  $$('.header-patient > div').forEach(d => { const i = d.querySelector('input'); if (i && i.value.trim() === '') hide(d); });
+  $$('.anthro-bar > div').forEach(d => {
+    const i = d.querySelector('input'), c = d.querySelector('.calc');
+    if (i && i.value.trim() === '') hide(d);
+    if (c && !(parseFloat(c.textContent) > 0)) hide(d);
+  });
+  const bar = document.querySelector('.anthro-bar');
+  if (bar && Array.from(bar.children).every(hidden)) hide(bar);
+
+  // Filas de mediciones: sin valor escrito, o cálculo en cero
+  $$('table.m-table tr').forEach(tr => {
+    if (tr.querySelector('#pad')) { if (!filled('it_vmax')) hide(tr); return; }
+    const selEl = tr.querySelector('select'); if (selEl) { if (selEl.value === '') hide(tr); return; }
+    const i = tr.querySelector('input');
+    if (i) { if (i.value.trim() === '') hide(tr); return; }
+    const c = tr.querySelector('.calc');
+    if (c && !parseFloat(c.textContent)) hide(tr);
+  });
+  $$('table.m-table').forEach(t => { const r = t.querySelectorAll('tr'); if (r.length && Array.from(r).every(hidden)) hide(t); });
+
+  // Títulos de sección sin contenido
+  $$('h3.sec-title').forEach(h => {
+    const n = h.nextElementSibling;
+    if (!n) return;
+    if (n.matches('table.m-table') && hidden(n)) { hide(h); }
+    if (n.matches('.grid-3') && Array.from(n.children).every(hidden)) { hide(h); hide(n); }
+  });
+  $$('.grid-2').forEach(g => {
+    if (Array.from(g.children).every(col => Array.from(col.children).every(hidden))) hide(g);
+  });
+
+  // Cifras dentro del texto de los hallazgos
+  $$('.opt').forEach(o => {
+    const src = (o.dataset.src || '').split(',').filter(Boolean);
+    const any = (o.dataset.any || '').split(',').filter(Boolean);
+    if (!(src.every(filled) && (!any.length || any.some(filled)))) hide(o);
+  });
+}
+// ------------------------------ Logo de la clínica ------------------------------
+const LOGO_KEY = 'logoClinicaBuonavitta';
+const DEFAULT_LOGO = '';   // aquí se puede incrustar el logo oficial (data URI) para que venga siempre con el archivo
+function setLogo(src) {
+  const img = document.getElementById('logoImg'), box = document.getElementById('logoBox');
+  if (!img || !box) return;
+  if (src) { img.src = src; box.classList.add('has-logo'); }
+  else { img.removeAttribute('src'); box.classList.remove('has-logo'); }
+}
+function guardarLogo(data) { setLogo(data); try { localStorage.setItem(LOGO_KEY, data); } catch (_) {} }
+function loadLogoFile(file) {
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      if (!im.width || !im.height) { guardarLogo(rd.result); return; }
+      const k = Math.min(1, 700 / Math.max(im.width, im.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      guardarLogo(c.toDataURL('image/png'));
+    };
+    im.onerror = () => alert('No se pudo leer esa imagen. Use un archivo PNG, JPG o SVG.');
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+function quitarLogo() { setLogo(''); try { localStorage.removeItem(LOGO_KEY); } catch (_) {} }
+(function initLogo() { let s = ''; try { s = localStorage.getItem(LOGO_KEY) || ''; } catch (_) {} setLogo(s || DEFAULT_LOGO); })();
+function imprimir() { prepararImpresion(); window.print(); }
+window.addEventListener('beforeprint', prepararImpresion);
+
+recalc();
+</script>
+</body>
+</html>
